@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Year 13 Economics · Ms Wilson</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap">
+<style>
+/* VOICE: a calm, practical teacher's resource binder
+   IDEA: a ring binder with coloured tab dividers, each objective a divider card
+   PICTURE: the grid of objective cards with small drawn icons, then a resource sheet per objective
+   COLOUR and TYPE: the lessons' own teal #0F4C5C and orange #E36414 on white; Source Serif 4 + Source Sans 3
+   LAYOUT: tab strip, title, card grid; detail view replaces grid with back link */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1c22);--ink:light-dark(#1b2a33,#e6eff1);--mute:light-dark(#5c6e76,#9fb4ba);
+--teal:light-dark(#0f4c5c,#5fb3c4);--deep:#0f4c5c;--orange:#e36414;--card:light-dark(#eaf3f3,#13313a);--line:light-dark(#c9dadc,#24505c);--peach:light-dark(#fff1e6,#3a2516)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",Calibri,system-ui,sans-serif;overflow-x:clip}
+.top{background:#1d2f57;color:#fff;padding:18px max(5vw,16px) 0}
+.brand{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;margin-bottom:10px}.brand img{height:64px;width:auto;flex:none;display:block}.top .brand .sub{color:#dbe4f3;font-weight:600;font-size:15px}
+.top .brand p{margin:0}.top .school{color:#fff;font-size:17px;font-weight:700}
+.top p{margin:0 0 12px;font-weight:600;color:#cfe0e3;font-size:15px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;min-height:12px;padding-bottom:10px}
+.tabs .tab{border-radius:999px}
+.tab{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:10px 10px 0 0;padding:12px 22px;min-height:44px;cursor:pointer;background:#2c4a80;color:#e4ebf7}
+.tab[aria-selected=true]{background:var(--bg);color:var(--teal)}
+.tab:disabled{cursor:default;opacity:.55}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+h1{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 8px;color:var(--teal);text-wrap:balance}
+.lead{margin:0 0 28px;color:var(--mute);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+.obj{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:16px;align-items:center;background:var(--card);border-radius:14px;padding:18px 20px;min-height:104px;transition:transform .15s}
+.obj:hover{transform:translateY(-2px)}
+.obj:focus-visible,.tab:focus-visible,.back:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.obj svg{flex:none;width:56px;height:56px}
+.obj b{display:block;font-size:20px;line-height:1.2;color:var(--ink)}
+.obj span{font-size:14px;color:var(--mute)}
+.count{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--orange);color:#fff}
+.count.none{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.back{all:unset;cursor:pointer;color:var(--teal);font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}
+.head{display:flex;gap:18px;align-items:center;margin-bottom:24px}
+.head svg{flex:none;width:72px;height:72px}
+.head h1{margin:0}
+.def{background:var(--deep);color:#fff;border-radius:14px;padding:16px 20px;font-size:18px;font-weight:600;margin:0 0 24px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{border:2px solid var(--line);border-radius:14px;padding:18px 20px}
+.box h2{margin:0 0 12px;font-size:20px;color:var(--teal);display:flex;align-items:center;gap:10px}
+.box h2 i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--card);color:var(--teal)}
+.res{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.res:hover{background:var(--peach)}
+.res b{display:block;color:var(--teal)}
+.res small{color:var(--mute);font-size:14px}
+.empty{margin:0;color:var(--mute);font-size:15px;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--card) 8px 16px);border-radius:10px;padding:14px}
+.note{margin:24px 0 0;font-size:14px;color:var(--mute)}
+.practice{grid-column:1/-1}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px}.mon{margin:0;font-size:22px;color:var(--teal)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal>b{font-size:13px;color:var(--mute);text-align:center;padding:4px 0}
+.cd{min-height:86px;background:var(--card);border-radius:8px;padding:4px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.cd.off{background:transparent}.cd.now{outline:2px solid var(--orange)}
+.dn{font-size:13px;font-weight:700;color:var(--mute)}
+.chip{display:inline-block;font-size:12px;font-weight:600;line-height:1.3;padding:2px 6px;border-radius:6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.t-lesson{background:#0f4c5c}.t-hw{background:#2a9d8f}.t-hol{background:#7b8f96}.t-event{background:#7b3fa0}.t-other{background:#5c6e76}.t-ass{background:#e36414}
+.more{font-size:12px;color:var(--mute)}
+.key{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}
+.sub2{font-size:20px;color:var(--teal);margin:26px 0 10px}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.dl li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:12px 14px}
+.dl li>div{flex:1}.dl li .chip{flex:none;margin-top:2px}.dl small{display:block;color:var(--mute);font-size:14px}.dl a{color:var(--teal)}
+.dl .nt{margin:4px 0 0;font-size:15px}.past{opacity:.7}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.add{margin:16px 0;border:2px dashed var(--line);border-radius:14px;padding:10px 14px}
+.add summary{cursor:pointer;font-weight:700;color:var(--teal);min-height:32px;display:flex;align-items:center}
+.add form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:10px}
+.add label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}.add label.w{grid-column:1/-1}
+.add input,.add select,.add textarea{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.add textarea{min-height:0}.add .btn{justify-self:start}.fmsg{grid-column:1/-1;margin:0;color:var(--mute);font-size:14px}
+@media(max-width:600px){.cd{min-height:56px}.cd .chip{font-size:0;padding:0;height:6px;border-radius:3px}.tab{padding:10px 14px;font-size:15px}}
+.vt{font-size:clamp(26px,4vw,38px)}
+.strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;border-radius:14px;background:var(--card);outline:none}
+.strip:focus-visible{outline:3px solid var(--orange)}
+.pg{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;display:flex;justify-content:center;align-items:flex-start;padding:12px}
+.pg img{display:block;min-height:120px;width:100%;max-width:100%;height:auto;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#fff}
+.pg.book img{max-width:min(100%,780px)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.vc{color:var(--mute);font-weight:600;text-align:center}
+.qcard{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--peach);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.qcard b{color:var(--ink)}.qcard small{display:block;color:var(--mute);font-size:14px}
+.btn{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;background:var(--deep);color:#fff}
+.btn.o{background:var(--orange)}.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.qtext{background:var(--peach);border-radius:14px;padding:16px 20px;font-size:18px;font-weight:600;margin:0 0 12px}
+.ctx{background:var(--card);border-radius:14px;padding:12px 16px;margin:0 0 12px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.tools .btn.on{background:var(--orange)}
+.pad{position:relative;height:clamp(320px,55vh,560px);border:2px solid var(--line);border-radius:14px;background:#fff repeating-linear-gradient(#fff 0 39px,#dbe7e9 39px 40px);touch-action:none;overflow:hidden;cursor:crosshair}
+.pad.lg{height:clamp(420px,75vh,760px)}.pad.xl{height:clamp(560px,110vh,1100px)}
+.tmr{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--bg);padding:10px 0;margin-bottom:6px;border-bottom:2px solid var(--line)}
+.tmr>div{display:flex;align-items:baseline;gap:8px;margin-right:auto}.tlab{font-size:14px;color:var(--mute);font-weight:600}
+.tm{font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:var(--teal);font-variant-numeric:tabular-nums;min-width:4ch}
+.tmr.low .tm{color:var(--orange)}.tmr.over .tm{color:#c0392b}
+.extract{border:2px solid var(--ink);border-radius:6px;padding:14px 18px;margin:0 0 14px;background:var(--bg)}
+.extract h2{margin:0 0 6px;font-size:15px;letter-spacing:.02em;color:var(--ink)}.extract p{margin:0;font-size:17px;line-height:1.6}
+.mks{color:var(--mute);font-weight:600;white-space:nowrap}
+.tg{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 7px;margin:0 3px;vertical-align:1px}
+.tg-k{background:#2e6fd8}.tg-ap{background:#1e8a5a}.tg-an{background:#d35a12}.tg-ev{background:#7b3fa0}.mk1{color:var(--orange)}
+.keyl{font-size:14px;color:var(--mute);margin:8px 0 0}
+.cklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.cklist label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:44px}
+.cklist input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--orange)}
+.bands p{margin:0 0 6px;font-size:15px}.bands b{color:var(--teal);display:inline-block;min-width:3.4em}
+.mkrow{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mkb{font:inherit;font-weight:700;font-size:17px;width:46px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.mkb.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.selfres{margin-top:14px;background:var(--card);border-radius:14px;padding:16px 18px}.selfres h3{font-size:16px;color:var(--teal);margin:12px 0 4px}.selfres ul{margin:0;padding-left:20px}
+.demo{background:var(--peach);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:15px}
+.mq{display:flex;flex-direction:column;gap:4px;font-weight:600;color:var(--mute);font-size:14px}.mq select{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label.btn{display:inline-flex;align-items:center}
+.mrow{border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.mhead{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.mhead .read{flex:1}
+.mrow label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
+.mrow input,.mrow textarea{font:inherit;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mrow input[type=number]{width:90px}.mhead input{width:110px}
+.mimg{max-width:100%;max-height:420px;object-fit:contain;border-radius:10px;background:#fff;align-self:flex-start}
+.mres{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:12px;padding:12px}
+.linkbox{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}.qr{background:#fff;padding:8px;border-radius:8px;flex:none}
+.lk{width:100%;font-size:13px!important}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.tile{font:inherit;cursor:pointer;aspect-ratio:1/1;border:0;border-radius:18px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;text-align:center;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,76,92,.18)}.tile:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.tile svg{width:64px;height:64px}.tile b{font-size:18px;line-height:1.2}.tile span{font-size:13px;color:var(--mute);font-weight:600}
+.crumb{color:#fff;font-weight:700;align-self:center;padding:0 6px}
+.spc{display:block;font-size:13px;font-weight:700;color:var(--orange);margin-bottom:2px}
+@media(max-width:400px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile svg{width:48px;height:48px}.tile b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+.hwrow{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:10px}.hwt b{display:block;color:var(--teal)}.hwt p{margin:4px 0 0}
+.hwrow .go{margin-top:8px}.sctxt{margin-top:10px;background:var(--peach);border-radius:10px;padding:12px 14px;font-size:15px}
+.src{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:4px}.src-sme{background:#0f4c5c;color:#fff}.src-teacher{background:var(--line);color:var(--ink)}
+.seg{display:inline-flex;background:var(--card);border-radius:999px;padding:4px;gap:4px;margin:4px 0 14px}
+.seg button{font:inherit;font-weight:700;font-size:15px;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:transparent;color:var(--teal)}
+.seg button[aria-selected=true]{background:var(--deep);color:#fff}
+.sowwrap{border:2px solid var(--line);border-radius:12px;max-height:75vh;overflow:auto}
+table.sow{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;font-size:14px}
+.sow th,.sow td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.sow thead th{position:sticky;top:0;z-index:2;background:#1f3b63;color:#fff;font-weight:700}
+.sow tbody th{position:sticky;left:0;z-index:1;background:var(--bg);white-space:nowrap;font-weight:700}
+.sow .c{text-align:center;white-space:nowrap}.sow .nt{color:var(--mute);font-size:13px}
+.sow tr.r-hol td,.sow tr.r-hol th{background:#fff176;color:#1b2a33}
+.sow tr.r-mock td,.sow tr.r-mock th,.sow tr.r-exam td,.sow tr.r-exam th{background:#4a78c8;color:#fff}
+.sow tr.r-hol .nt,.sow tr.r-mock .nt,.sow tr.r-exam .nt{color:inherit}
+.sow .band{text-align:center;font-weight:700}.sow tr.r-one .band{font-weight:600}
+.sow tr.r-now th{box-shadow:inset 4px 0 0 var(--orange)}.sow tr.r-now td{outline:0;background-image:linear-gradient(rgba(227,100,20,.12),rgba(227,100,20,.12))}
+.sow.exams{min-width:620px}
+.qg{font-size:16px;color:var(--teal);margin:16px 0 8px}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+textarea{width:100%;min-height:300px;font:inherit;font-size:16px;padding:14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.go{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.go span{color:var(--mute);font-size:14px}
+.result{margin-top:20px;border-radius:14px;border:2px solid var(--teal);padding:18px 20px}
+.score{font-family:"Source Serif 4",Georgia,serif;font-size:48px;color:var(--teal);line-height:1}
+.result h3{margin:16px 0 6px;font-size:17px;color:var(--teal)}
+.result ul{margin:0;padding-left:22px}.result p{margin:0}
+.read{font-style:italic;color:var(--mute);white-space:pre-wrap}
+.model{margin-top:14px;background:var(--card);border-radius:12px;padding:14px 16px;white-space:pre-wrap}
+.err{color:var(--orange);font-weight:600}
+@media(prefers-reduced-motion:reduce){.obj{transition:none}}
+
+.tiles.sp{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+@media(max-width:600px){.tiles.sp{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tiles.sp .tile{padding:10px;gap:6px}.tile .spbig{font-size:24px}.tiles.sp .tile b{font-size:15px}}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.back+.chip,.back+.src{margin-left:12px}
+.lv th{white-space:nowrap;width:9em}
+.sow tr.r-draft td{font-style:italic;color:var(--mute)}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.lv{min-width:0!important}.lv th{white-space:normal;width:7.5em}
+.tiles.sp .tile b{font-size:17px}
+.spbig{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;color:var(--orange);line-height:1}
+.spbig.hd{font-size:40px;flex:none}
+.tile .spbig{font-size:30px;color:var(--orange);font-weight:700}
+.tile .count{font-size:12px;color:#fff}.tile .count.none{color:var(--mute)}
+.src-pp{background:#0f4c5c;color:#fff}.src-es{background:var(--line);color:var(--ink)}
+.qcard small{display:block}
+.extract h3{font-size:15px;margin:12px 0 4px}.extract p{margin:0 0 8px}
+.ftab{border-collapse:collapse;font-size:14px;margin:4px 0 10px;width:100%}.ftab caption{text-align:left;font-weight:700;padding-bottom:4px}
+.ftab th,.ftab td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.extract{overflow-x:auto}
+.res.big{padding:16px 18px}.res.big b{font-size:18px}
+.tl{max-height:none}.tlt{min-width:720px}.tlt td,.tlt th{vertical-align:top}
+.rag{white-space:nowrap}
+.rg{font:inherit;font-weight:800;font-size:14px;width:36px;height:36px;margin:0 2px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rg-R.on{background:#c0392b;border-color:#c0392b;color:#fff}.rg-A.on{background:#e6a100;border-color:#e6a100;color:#1b2a33}.rg-G.on{background:#1e8a5a;border-color:#1e8a5a;color:#fff}
+.nolist{margin:0 0 20px;padding-left:22px}
+.hwrow .go span{flex-basis:100%}
+.model{line-height:1.6}
+.res.off{background:transparent;border:2px dashed var(--line);cursor:default}.res.off b{color:var(--mute)}
+.dl li>.btn{flex:none;align-self:center}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="brand"><img src="logo.jpg" alt="Kings’ School Al Barsha"><p class="sub">Year 13 Economics · Ms Wilson</p></div>
+<nav class="tabs" id="tabs"></nav>
+</header>
+<main class="wrap" id="main"></main>
+<script>
+{
+const ic={
+growth:'<path d="M6 46 L6 30 L16 30 L16 46z" fill="#2a9d8f"/><path d="M22 46 L22 20 L32 20 L32 46z" fill="#2a9d8f"/><path d="M38 46 L38 10 L48 10 L48 46z" fill="#0f4c5c"/><path d="M8 24 L26 12 L34 16 L50 4" stroke="#e36414" stroke-width="4" fill="none" stroke-linecap="round"/>',
+obj:'<circle cx="28" cy="28" r="22" fill="#0f4c5c"/><circle cx="28" cy="28" r="14" fill="#9fd3cc"/><circle cx="28" cy="28" r="6" fill="#e36414"/><path d="M28 28 L50 6" stroke="#1b2a33" stroke-width="3"/>',
+cost:'<path d="M8 50 V8 M8 50 H52" stroke="#0f4c5c" stroke-width="4" stroke-linecap="round"/><path d="M12 16 C24 46 36 46 48 16" stroke="#2a9d8f" stroke-width="4" fill="none"/><path d="M12 14 L48 40" stroke="#e36414" stroke-width="4"/>',
+market:'<rect x="6" y="28" width="44" height="22" rx="3" fill="#0f4c5c"/><path d="M6 28 L18 18 V28 L30 18 V28 L42 18 V28" fill="#2a9d8f"/><rect x="12" y="36" width="8" height="8" fill="#fff"/><rect x="26" y="36" width="8" height="8" fill="#e36414"/>',
+labour:'<circle cx="18" cy="16" r="7" fill="#0f4c5c"/><path d="M6 46c0-10 5-16 12-16s12 6 12 16z" fill="#0f4c5c"/><circle cx="40" cy="20" r="6" fill="#2a9d8f"/><path d="M30 46c0-9 4-14 10-14s10 5 10 14z" fill="#2a9d8f"/><circle cx="44" cy="44" r="9" fill="#e36414"/><text x="44" y="48" font-size="11" font-weight="700" fill="#fff" text-anchor="middle" font-family="Source Sans 3,sans-serif">£</text>',
+gov:'<path d="M6 22 L28 8 L50 22z" fill="#0f4c5c"/><rect x="10" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="25" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="40" y="24" width="6" height="18" fill="#2a9d8f"/><rect x="6" y="44" width="44" height="6" rx="2" fill="#0f4c5c"/>',
+mock:'<rect x="10" y="6" width="36" height="44" rx="4" fill="#2a9d8f"/><path d="M18 16h20M18 24h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M18 36l6 6 12-14" stroke="#e36414" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+exam:'<rect x="10" y="6" width="36" height="44" rx="4" fill="#0f4c5c"/><path d="M18 18h20M18 26h20M18 34h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="42" cy="42" r="10" fill="#e36414"/><path d="M42 36v7l4 3" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+cal:'<rect x="6" y="10" width="44" height="40" rx="5" fill="#0f4c5c"/><rect x="6" y="10" width="44" height="10" rx="5" fill="#e36414"/><path d="M16 6v10M40 6v10" stroke="#1b2a33" stroke-width="4" stroke-linecap="round"/><g fill="#9fd3cc"><rect x="12" y="26" width="8" height="7" rx="1"/><rect x="24" y="26" width="8" height="7" rx="1"/><rect x="36" y="26" width="8" height="7" rx="1"/><rect x="12" y="37" width="8" height="7" rx="1"/><rect x="24" y="37" width="8" height="7" rx="1"/></g>',
+book:'<path d="M28 12 C20 6 10 6 4 8 V46 C10 44 20 44 28 50 C36 44 46 44 52 46 V8 C46 6 36 6 28 12z" fill="#0f4c5c"/><path d="M28 12 V50" stroke="#fff" stroke-width="2"/><path d="M10 18h12M10 25h12M34 18h12M34 25h12" stroke="#9fd3cc" stroke-width="2.5" stroke-linecap="round"/>',
+pt:'<rect x="8" y="8" width="40" height="40" rx="8" fill="#0f4c5c"/><path d="M16 38 V24 M24 38 V18 M32 38 V28 M40 38 V14" stroke="#9fd3cc" stroke-width="5" stroke-linecap="round"/>'
+};
+const D={
+obj1:{t:'3.2.1 Business objectives lesson 1: profit maximisation and satisficing',n:31},
+obj2:{t:'3.2.1 Business objectives lesson 2: revenue and sales maximisation',n:28},
+obj3:{t:'3.2.1 Business objectives lesson 3: 25-mark plan (June 2017 Q8)',n:17},
+ess2:{t:'Essay lesson: unpacking June 2017 Q8',n:13},
+ess3:{t:'Essay lesson: writing the June 2017 Q8 essay',n:10},
+rev:{t:'3.3.1 Revenue',n:40},
+costs:{t:'3.3.2 Costs',n:41},
+eos:{t:'3.3.3 Economies and diseconomies of scale',n:43},
+profit:{t:'3.3.4 Normal and supernormal profit',n:44},
+eff:{t:'3.4.1 Efficiency',n:48},
+pc1:{t:'3.4.2 Perfect competition lesson 1: price takers',n:24},
+pc2:{t:'3.4.2 Perfect competition lesson 2: losses, long run and efficiency',n:26},
+moncomp:{t:'3.4.3 Monopolistic competition',n:20},
+olig1:{t:'3.4.4 Oligopoly lesson 1: characteristics and concentration ratios',n:18},
+olig2:{t:'3.4.4 Oligopoly lesson 2: collusion and cartels',n:42},
+olig3:{t:'3.4.4 Oligopoly lesson 3: interdependence, kinked demand and game theory',n:31},
+olig4:{t:'3.4.4 Oligopoly lesson 4: pricing and non-price competition',n:19,note:'Self-study over Christmas'},
+mono1:{t:'3.4.5 Monopoly lesson 1: market power and profit',n:28},
+mono2:{t:'3.4.5 Monopoly lesson 2: barriers to entry and efficiency',n:41},
+monoa:{t:'3.4.5 Monopoly: Section A exam practice',n:17},
+natmono:{t:'Natural monopoly and price discrimination',n:16},
+contest:{t:'3.4.7 Contestable markets',n:17},
+reva:{t:'Revision before the mocks: Section A practice',n:16},
+ff:{t:'October mock feedforward: Section B (Micro)',n:21},
+tech:{t:'Exam technique: A Level papers (PMT)',n:8,doc:1},
+lvl:{t:'Pearson levels-based marking guidance (9EC0)',n:8,doc:1}
+};
+const V2P={20:27,21:29,22:30,23:31,24:32,25:33,26:35,27:37,40:50,41:52,42:53,43:54,44:55,45:56,46:57,47:59,48:60,49:61,50:62,51:63,52:64,53:65,54:67,55:68,56:69,57:70,58:71,59:72};
+const P2V={};for(const v in V2P)P2V[V2P[v]]=+v;
+const pn=(book,v)=>book!=='b1'?v:(V2P[v]||(v<=17?v:null));
+const pgTxt=(book,f,l)=>{const a=[];for(let v=f;v<=l;v++){const x=pn(book,v);if(x==null)return '';a.push(x);}return a.length===1?'Page '+a[0]:(a[a.length-1]-a[0]===a.length-1?'Pages '+a[0]+'–'+a[a.length-1]:'Pages '+a.join(', '));};
+const BOOK={b23:'Booklet: 3.2 and 3.3 Business behaviour',b1:'Booklet 1: Market structures',hw:'Homework Booklet (3.2, 3.3 and 3.4)'};
+const bk=(book,t,f,l)=>({book,t,f,l});
+const sp=(id,code,t,d,o)=>Object.assign({id,sp:code,t,d,s:[],b:[],q:[]},o||{});
+const U31=[
+sp('s311','3.1.1','Sizes and types of firms','Why firms stay small or grow, the principal–agent problem, public v private sector, profit v not-for-profit.'),
+sp('s312','3.1.2','Business growth','Organic growth; horizontal, vertical and conglomerate integration; advantages, disadvantages and constraints on growth.',{q:['sm15']}),
+sp('s313','3.1.3','Demergers','Why firms demerge and the impact on the business, workers and consumers.')
+];
+const U32=[
+sp('s321','3.2.1','Business objectives','Business objectives = the aims a firm pursues: profit maximisation, revenue maximisation, sales maximisation and satisficing.',{s:[{deck:'obj1'},{deck:'obj2'},{deck:'obj3'},{deck:'ess2'},{deck:'ess3'}],b:[bk('b23','Business objectives lesson 1: profit maximisation and satisficing',2,2),bk('b23','Satisficing and the principal–agent problem',3,3),bk('b23','Business objectives lesson 2: revenue and sales maximisation',4,5),bk('hw','Homework 1: plan, answer and marking grid',3,8)]}),
+{id:'u32-book',k:'book',sp:'3.2',t:'Whole booklets',book:1,d:'The 3.2 and 3.3 booklet (Business behaviour) and the Homework Booklet for 3.2, 3.3 and 3.4. Each lesson’s pages are also in its own spec point.',s:[],q:[],b:[bk('b23','Booklet: 3.2 and 3.3 Business behaviour (17 pages)',1,17),bk('hw','The whole Homework Booklet (38 pages)',1,38)]}
+];
+const U33=[
+sp('s331','3.3.1','Revenue','Revenue: total revenue = price × quantity; average revenue = price; marginal revenue = the extra revenue from one more unit.',{s:[{deck:'rev'}],b:[bk('b23','Revenue workbook',6,10)]}),
+sp('s332','3.3.2','Costs','Costs: fixed and variable costs, average and marginal cost, diminishing returns, short run and long run.',{s:[{deck:'costs'}],b:[bk('b23','Costs workbook',11,14)]}),
+sp('s333','3.3.3','Economies and diseconomies of scale','Economies of scale = average costs fall as output rises. Diseconomies of scale = average costs rise as output rises.',{s:[{deck:'eos'}],b:[bk('b23','Economies and diseconomies of scale workbook',15,17)]}),
+sp('s334','3.3.4','Normal profits, supernormal profits and losses','Normal profit = just enough to keep the firm in the market (AR = AC). Supernormal profit = profit above normal (AR > AC).',{s:[{deck:'profit'}]}),
+{id:'u33-book',k:'book',sp:'3.3',t:'Whole booklet',book:1,d:'The 3.2 and 3.3 booklet (Business behaviour). Each lesson’s pages are also in its own spec point.',s:[],q:[],b:[bk('b23','Booklet: 3.2 and 3.3 Business behaviour (17 pages)',1,17)]}
+];
+const U34=[
+sp('s341','3.4.1','Efficiency','Allocative efficiency: P = MC. Productive efficiency: lowest point of AC. Dynamic efficiency: investment and innovation over time. Efficiency was taught alongside the revenue and costs lessons, so those slides are here too.',{s:[{deck:'eff'},{deck:'rev'},{deck:'costs'}],b:[bk('b1','Efficiency: recap and apply',3,3),bk('b1','Chains of reasoning: efficiency',4,4),bk('b1','Exam questions: efficiency',5,5),bk('b1','Dynamic efficiency and natural monopoly',6,6)]}),
+sp('s342','3.4.2','Perfect competition','Perfect competition = many buyers and sellers, identical products, perfect information and free entry and exit. Firms are price takers.',{s:[{deck:'pc1'},{deck:'pc2'}],b:[bk('b1','Lesson 1: price takers and profit maximisation',40,43),bk('b1','Lesson 2: losses, long run and efficiency',44,47),bk('b1','Chains of reasoning: perfect competition',48,48)]})
+,sp('s343','3.4.3','Monopolistic competition','Monopolistic competition = many firms, differentiated products and low barriers to entry. Firms have some price-setting power.',{s:[{deck:'moncomp'}],b:[bk('b1','Compare the market structures so far',49,49),bk('b1','Chains of reasoning: monopolistic competition, monopsony and contestability',50,50),bk('b1','Exam questions: monopolistic competition',51,51),bk('b1','Extra past papers: monopolistic competition',52,52)]}),
+sp('s344','3.4.4','Oligopoly','Oligopoly = a few large firms dominate the market. Firms are interdependent: each one’s decisions depend on what rivals do.',{s:[{deck:'olig1'},{deck:'olig2'},{deck:'olig3'},{deck:'olig4'}],q:['q6a','q9b'],
+ b:[bk('b1','Oligopoly 1: characteristics and concentration ratios',18,18),bk('b1','Exam questions: concentration ratio (June 2017 Q6(a))',19,19),bk('b1','Oligopoly 2: collusion, cartels and the cartel diagram',20,22),bk('b1','Oligopoly 3: chains of reasoning',23,23),bk('b1','Oligopoly 3: game theory and the kinked demand curve',25,26),bk('b1','60-second challenge and bubble quiz',24,24),bk('b1','June 2010 Q9: the German electricity market',27,32),bk('b1','Oligopoly 3: pricing and non-pricing strategies',33,35),bk('b1','Extra past papers: oligopoly and market concentration',36,39)]}),
+sp('s345','3.4.5','Monopoly','Monopoly = one firm dominates the market, with high barriers to entry. A monopolist is a price maker.',{s:[{deck:'mono1'},{deck:'mono2'},{deck:'monoa'},{deck:'natmono'}],q:['m10'],
+ b:[bk('b1','Monopoly 1: market power and profit maximisation',7,8),bk('b1','Monopoly 2: barriers to entry and efficiency',9,10),bk('b1','Chains of reasoning: monopoly',11,11),bk('b1','25-mark plan (June 2022 Q7)',12,12),bk('b1','Exam questions: monopoly',13,15),bk('b1','Extra past papers: monopoly power and mergers',16,17),bk('b1','Natural monopoly and price discrimination',59,59)]}),
+sp('s346','3.4.6','Monopsony','Monopsony = a single dominant buyer. It has bargaining power over its suppliers and can pay lower prices.',{note:'Monopsony slides coming soon.',q:['q6c'],b:[bk('b1','Monopsony 25-mark question',53,53),bk('b1','Multiple choice',54,55),bk('b1','Chains of reasoning',50,50)]}),
+sp('s347','3.4.7','Contestability','A contestable market has low barriers to entry and exit. The threat of entry (hit-and-run) can keep prices close to cost.',{s:[{deck:'contest'}],b:[bk('b1','Chains of reasoning',50,50),bk('b1','Three practice questions',56,56),bk('b1','15 marks: coffee shops',57,57),bk('b1','25 marks: plan page (Homework 6)',58,58)]}),
+{id:'s34r',k:'pt',sp:'Revision',t:'Section A practice',d:'Section A practice: calculations, multiple choice and diagrams.',s:[{deck:'reva'}],b:[],q:[],rev:1},
+{id:'u34-book',k:'book',sp:'3.4',t:'Whole booklets',book:1,d:'The whole of Booklet 1 (Market structures) and the whole Homework Booklet. Each lesson’s pages are also in its own spec point.',s:[],q:[],b:[bk('b1','Booklet 1: Market structures (62 pages)',1,62),bk('hw','The whole Homework Booklet (38 pages)',1,38)]}
+];
+const U35=[
+sp('s351','3.5.1','Demand for labour','See the Edexcel specification for the full content of this spec point.'),
+sp('s352','3.5.2','Supply of labour','See the Edexcel specification for the full content of this spec point.'),
+sp('s353','3.5.3','Wage determination in competitive and non-competitive markets','See the Edexcel specification for the full content of this spec point.')
+];
+const U36=[
+sp('s361','3.6.1','Government intervention','See the Edexcel specification for the full content of this spec point.'),
+sp('s362','3.6.2','The impact of government intervention','See the Edexcel specification for the full content of this spec point.')
+];
+const HOME={id:'',kind:'home',items:[],h:'Home'};
+const T=[
+{id:'u31',k:'growth',sp:'Theme 3.1',tab:'3.1 Business growth',h:'3.1 Business growth',lead:'Choose a spec point to open its slides, booklet pages and exam practice.',items:U31},
+{id:'u32',k:'obj',sp:'Theme 3.2',tab:'3.2 Business objectives',h:'3.2 Business objectives',lead:'Choose a spec point to open its slides, booklet pages, homework and exam practice.',items:U32},
+{id:'u33',k:'cost',sp:'Theme 3.3',tab:'3.3 Revenues, costs and profits',h:'3.3 Revenues, costs and profits',lead:'Choose a spec point to open its slides, booklet pages and exam practice.',items:U33},
+{id:'u34',k:'market',sp:'Theme 3.4',tab:'3.4 Market structures',h:'3.4 Market structures',lead:'Choose a spec point to open its slides, Booklet 1 pages, homework and exam practice.',items:U34},
+{id:'u35',k:'labour',sp:'Theme 3.5 · after the mocks',tab:'3.5 Labour market',h:'3.5 Labour market',lead:'Taught after the January mocks. Booklet 2 is still being built.',items:U35},
+{id:'u36',k:'gov',sp:'Theme 3.6 · after the mocks',tab:'3.6 Government intervention',h:'3.6 Government intervention',lead:'Taught after the January mocks. Booklet 2 is still being built.',items:U36},
+{id:'spec',k:'book',sp:'Edexcel 9EC0 · Theme 3',tab:'Specification',h:'Specification',items:[],kind:'spec'},
+{id:'exam',k:'pt',sp:'Papers, timings and question types',tab:'Exam structure',h:'Exam structure',items:[],kind:'exstr'},
+{id:'assessments',k:'exam',sp:'Mocks, RPs, exams and what each covers',tab:'Assessments',h:'Assessments',items:[],kind:'ass'},
+{id:'calendar',k:'cal',sp:'Dates and scheme of work',tab:'Calendar',h:'Calendar',items:[],kind:'cal'}
+];
+let cur=HOME;
+
+/* ---------- homework: one per spec point, the longest question ---------- */
+const HW=[
+{sec:'s321',l:'Homework 1: June 2017, Paper 1, Question 8 (25 marks)',p:3,pl:8,task:'“Revenue maximisation is a more realistic business objective than profit maximisation for many businesses.” To what extent do you agree with this statement? Refer to an industry of your choice in your answer. Plan, write and mark it in the Homework Booklet, pages 3 to 8.',sc:{deck:'ess2',f:5,l:11,t:'Unpacking the question: slides 5 to 11'}},
+{sec:'s345',l:'Homework 2: June 2022, Paper 1, Question 7 (25 marks)',p:9,pl:14,task:'Evaluate whether a monopoly is likely to operate efficiently. Refer to at least one monopoly of your choice. Plan, write and mark it in the Homework Booklet, pages 9 to 14.',sc:{book:'b1',f:12,l:12,t:'Booklet 1 page 12: the 25-mark plan'}},
+{sec:'s345',l:'Homework 3: June 2018, Paper 1, Question 8 (25 marks)',p:15,pl:20,task:'In July 2016 Apple’s share of the UK market for smartphones was 38%. Evaluate whether such a high market share for one company is in the consumer interest. Use appropriate diagrammatic analysis in your answer. Christmas homework, due Monday 4 January. Plan, write and mark it in the Homework Booklet, pages 15 to 20.',sc:{book:'b1',f:13,l:13,t:'Booklet 1 page 13: plan page'}},
+{sec:'s344',l:'Homework 4: June 2019, Paper 1, Question 8 (25 marks)',p:21,pl:26,task:'With reference to an industry of your choice, evaluate why some firms engage in collusive behaviour. Plan, write and mark it in the Homework Booklet, pages 21 to 26.',sc:{book:'b1',f:38,l:38,t:'Booklet 1: plan page for Homework 4'}},
+{sec:'s347',l:'Homework 6: June 2024, Paper 1, Question 8 (25 marks)',p:33,pl:38,task:'Evaluate the level of contestability in the fragrance industry or another industry of your choice. Plan, write and mark it in the Homework Booklet, pages 33 to 38.',sc:{book:'b1',f:58,l:58,t:'Booklet 1 page 71: plan page'}}
+];
+
+/* ---------- timed exam practice (only questions with a model answer in the materials) ---------- */
+const FIG1='<table class="ftab"><caption>Figure 1: market shares by total revenue, UK supermarkets (%)</caption><thead><tr><th></th><th>Tesco</th><th>Asda</th><th>Sainsbury’s</th><th>Morrisons</th><th>Co-op</th><th>Waitrose</th><th>Aldi</th><th>Lidl</th><th>Others</th></tr></thead><tbody><tr><th>2010</th><td>30.8</td><td>17.6</td><td>16.1</td><td>11.6</td><td>7.1</td><td>4.1</td><td>2.8</td><td>2.2</td><td>7.7</td></tr><tr><th>2015</th><td>28.6</td><td>16.5</td><td>16.5</td><td>10.9</td><td>6.2</td><td>5.1</td><td>4.0</td><td>5.5</td><td>6.7</td></tr></tbody></table>';
+const MINS={5:10,8:16,10:15,12:20,15:25,25:45};
+const Q={
+q6a:{t:'Supermarkets: the four-firm concentration ratio',m:5,from:'s344',src:'pp',srcl:'Past paper: June 2017, Paper 1, Question 6(a)',
+ ctx:FIG1+'<h3>Extract A (adapted): The Guardian, 20 July 2015</h3><p>The market shares of the big four supermarkets (Tesco, Asda, Sainsbury’s and Morrisons) are under pressure as shopping habits change. Many consumers are switching from one main weekly shop to shopping more frequently at local discount stores such as Aldi and Lidl, or purchasing goods online from other grocery retailers.</p>',
+ q:'With reference to Figure 1 and Extract A, explain one likely reason for the change in the four-firm concentration ratio of the supermarket sector between 2010 and 2015.',
+ model:'[K] Concentration ratio: the share of the market held by the largest firms.\n[Ap] Use of the data: the four-firm ratio fell from 76.1% (30.8 + 17.6 + 16.1 + 11.6) in 2010 to 72.5% (28.6 + 16.5 + 16.5 + 10.9) in 2015.\n[An] One reason, developed: consumers switched to discounters such as Aldi and Lidl, whose market shares rose, so the big four lost share and the ratio fell.',
+ mnote:'Condensed from the Pearson mark scheme for June 2017 Q6(a) (Oligopoly lesson 1).',
+ ck:[['K','I defined a concentration ratio'],['Ap','I calculated the ratio for 2010 (76.1%) and 2015 (72.5%)'],['An','I gave ONE reason, developed in a chain (e.g. switching to Aldi and Lidl)'],['An','My chain explains why the ratio FELL']],
+ bands:[['Knowledge','1'],['Application','1'],['Analysis','3']]},
+q9b:{t:'German electricity: is it a cartel?',m:8,from:'s344',src:'pp',srcl:'Past paper: June 2010, Question 9(b) (older specification). Mark guide: teacher-written',
+ ctx:'<p>Read Extract 1 (the German electricity market) first: it starts on Booklet 1 page 37 (3 minutes). Use figures from the extract.</p><p><a class="btn ghost sm" href="#view-b1-27-28">Open Extract 1</a></p>',
+ q:'Assess the evidence that the electricity generating companies in Germany are operating as a cartel.',
+ model:'Evidence it IS a cartel\n[Ap] Top four firms produce over 80% of electricity; top two over 60% (lines 19–21). Eight firms in 1997, four now.\n[An] Prices stay high although coal prices are down 50% and demand is down about 5% (lines 13–18).\n[An] Suspicion of shutting power stations at the same time to limit supply (lines 6–8).\n[An] Owning the networks creates barriers to entry (lines 24–26).\n\nEvidence it is NOT (or unproven)\n[Ev] Only suspicion: evidence of anti-competitive behaviour is hard to find and prove (lines 8–9).\n[Ev] Could be tacit collusion or oligopoly pricing, not a formal cartel.\n[Ev] High prices could reflect other costs or limited competition, not agreement.\n[Ev] Regulators have heavy fines and the EU is forcing sales of networks (lines 28–32).\n\n[Ev] Judgement: likely collusion or at least weak competition, but not proven.',
+ mnote:'Teacher-written mark guide (Oligopoly lesson 2). Line numbers are from the extract.',
+ ck:[['Ap','I used figures from the extract (market shares, coal prices, demand)'],['An','I explained evidence that it IS a cartel'],['Ev','I explained evidence that it is NOT a cartel, or is unproven'],['Ev','I ended with a judgement']],
+ bands:[['Knowledge','2'],['Application','2'],['Analysis','2'],['Evaluation','2']]},
+q6c:{t:'Supermarkets: restricting monopsony power',m:8,from:'s346',src:'pp',srcl:'Past paper: June 2017, Paper 1, Question 6(c)',
+ ctx:'<p>Facts from the extracts: the Groceries Code Adjudicator (GCA) can fine supermarkets up to 1% of annual sales revenue; many suppliers fear complaining; a supermarket merger needs Competition and Markets Authority approval.</p>',
+ q:'Examine measures the government might use to restrict the monopsony power of supermarkets.',
+ model:'[K] Identify two measures (1 + 1) and [An] explain each (1 + 1): fines by the GCA; rules on payment times; minimum prices; promote new entrants; block mergers that add to monopsony power.\n[Ap] Use the data, e.g. fines up to 1% of annual revenue; payment within standard time; minimum pricing to give fair prices to suppliers; block mergers.\n[Ev] Regulator may lack information or resources; suppliers reluctant to complain; regulatory capture.\n[Ev] CMA may allow mergers.\n[Ev] Minimum prices: excess supply, food waste.',
+ mnote:'Condensed from the Pearson mark scheme for June 2017 Q6(c) (Oligopoly lesson 1, extension).',
+ ck:[['K','I identified TWO measures'],['An','I explained how each measure restricts monopsony power'],['Ap','I used the facts (1% fine, suppliers fear complaining, CMA approval)'],['Ev','I evaluated (e.g. regulator lacks information, suppliers will not complain)']],
+ bands:[['Knowledge','2'],['Analysis','2'],['Application','2'],['Evaluation','2']]},
+m10:{t:'Monopoly: supernormal profit in the long run',m:10,from:'s345',src:'es',srcl:'Exam style: teacher-written, not a confirmed past paper',
+ ctx:'<p>Hints: define supernormal profit; draw AR, MR, MC, AC; show profit-maximising output where MC = MR and shade supernormal profit; finish with barriers to entry.</p>',
+ q:'Using a diagram, show how supernormal profit is earned in a monopoly even in the long run.',
+ model:'[K] Define supernormal profit, then draw AR, MR, MC and AC.\n[Ap] Model diagram: Q = 7 where MC = MR. Price £52 read up to AR; AC at Q = 7 about £31.\n[An] Supernormal profit = (£52 − £31) × 7 = about £147: the shaded rectangle.\n[An] Long run: barriers to entry stop new firms, so the profit is not competed away.\n[Ev] Stretch only: credit evaluation in the top level.',
+ mnote:'Teacher-written mark scheme for an exam-style question (Monopoly lesson 2). Not a Pearson mark scheme.',
+ ck:[['K','I defined supernormal profit'],['K','My diagram has AR, MR, MC and AC, all labelled'],['Ap','I marked output where MC = MR and read price up to AR'],['An','I shaded the supernormal profit area'],['An','I explained why barriers to entry keep the profit in the long run']],
+ bands:[['8–10','Accurate labelled diagram, profit area shaded and the long-run barrier chain developed'],['4–7','Diagram with some errors, or the long run explained without barriers'],['1–3','Definition or sketch only']],lv:1},
+sm15:{t:'The Sainsbury’s–Morrisons merger',m:15,from:'s312',src:'pp',srcl:'Past paper: June 2017, Paper 1, Question 6(e)',
+ ctx:FIG1+'<h3>From Extract C</h3><p>The enlarged company would require “rationalisation and co-ordination of hundreds of thousands of employees” and “a new expensive IT system is likely to be required.” There is “considerable overlap between the locations of the stores” of Sainsbury’s and Morrisons.</p>',
+ q:'Discuss the likely problems for Sainsbury’s and Morrisons if the suggested merger between them goes ahead. Refer to Figure 1, Extract C and your own knowledge in your answer.',
+ model:'Paragraph 1: integration costs\n[K] Merging two large firms doesn’t automatically capture economies of scale: beyond a certain size, diseconomies of scale (e.g. communication and coordination problems) can raise average costs.\n[Ap] Extract C: the enlarged company would require “rationalisation and co-ordination of hundreds of thousands of employees” and “a new expensive IT system is likely to be required.”\n[An] These are two distinct types of diseconomy, administrative (staff coordination) and technical (IT integration), and the mark scheme credits them separately. Both mean the anticipated economies of scale may take years to appear, or may not fully materialise, reducing profitability for Sainsbury’s and Morrisons in the short to medium term.\n\nParagraph 2: store overlap\n[K] Rationalisation means reorganising a company to increase efficiency, often by closing duplicate outlets, but this risks losing the brand loyalty each store previously held.\n[Ap] Extract C notes “considerable overlap between the locations of the stores” of Sainsbury’s and Morrisons, and the merged group would need to decide which store brand and product range to keep at each site.\n[An] Where branches sit close together, the merged firm competes with itself, forcing closures and redundancies. Because loyal Morrisons shoppers may not automatically become loyal Sainsbury’s shoppers (different store brands, product ranges, loyalty schemes), the firms risk losing custom during rationalisation rather than simply cutting costs painlessly.\n\nParagraph 3: regulatory and monopsony risk\n[K] The CMA has jurisdiction to investigate a merger where the combined share of supply reaches 25% or more; exceeding this threshold raises the risk of a full investigation or a blocked merger.\n[Ap] Figure 1 shows Sainsbury’s (16.5%) and Morrisons (10.9%) combined would hold about 27.4% of the market by 2015, above the 25% threshold and close to Tesco’s 28.6%.\n[An] This exposes the merged firm to a lengthy CMA investigation and possible remedies (e.g. forced store divestments). Separately, greater buying power over food suppliers increases monopsony pressure, risking a Groceries Code Adjudicator investigation: both outcomes mean legal costs, delay and reputational damage for Sainsbury’s and Morrisons specifically, not just for suppliers.\n\nEvaluation 1: benefits that could offset the problems\n[Ev] However, these problems should be weighed against real benefits: economies of scale from bulk purchasing, efficiency gains from rationalising stores and staff, and greater market power, all of which could raise profitability once integration is complete. The CMA may still permit the merger despite exceeding the 25% threshold, since sufficient competition remains from online retailers and the continued growth of discounters such as Aldi and Lidl. Whether the problems outweigh the benefits therefore depends heavily on how the CMA actually rules.\n\nEvaluation 2: short run v long run, and the final judgement\n[Ev] A key prioritisation point: considerable money could be spent pursuing this merger, only for the CMA to block it, meaning the integration costs from Paragraph 1 would be incurred for nothing, which is arguably the single biggest risk of all. There is likely to be enormous upheaval in the short run (closures, redundancies, IT migration), but if sufficient cost savings are made in the long run, the merger could still prove worthwhile. On balance, the problems are likely to be serious in the short run and are compounded by genuine regulatory risk, but if the CMA permits the merger, patient management of integration could still let Sainsbury’s and Morrisons realise the long-run benefits.',
+ mnote:'Model answer from the 15-mark Sainsbury’s–Morrisons lesson, rebuilt from the Pearson mark scheme and examiners’ report (9EC0_01_1706). Mean mark on this question: 8.65 / 15.',
+ ck:[['An','Every point is framed as a problem FOR Sainsbury’s and Morrisons, not for other agents'],['Ap','I cited the 25% CMA share-of-supply threshold, not just “close to Tesco”'],['Ap','I used Figure 1 AND Extract C, not just one source'],['Ev','I wrote two evaluation paragraphs, with fewer, deeper points'],['Ev','I gave a genuine final judgement: which side wins, and why']],
+ bands:[['KAA','9 marks (Knowledge 3, Application 3, Analysis 3). Level 3 needs reference to Figure 1 or Extract C'],['Evaluation','6 marks']]}
+};
+const SRCN={pp:'Past paper',es:'Exam style'};
+window.EXR0=null;const EXR={"s321": [[25, "pp", "June 2017 Paper 1 Q8 (Homework 1)", "Revenue maximisation versus profit maximisation"]], "s331": [[0, "pp", "June 2017 Paper 1 Q2(b)", "Revenue question"], [0, "pp", "June 2021 Paper 1 Q4(a)", "Revenue question"]], "s333": [[0, "pp", "June 2022 Paper 1 Q5(b)", "Economies of scale question"], [0, "pp", "June 2024 Paper 1 Q6(c)", "Economies of scale question"]], "s334": [[15, "es", "Teacher-written, in the 3.3.4 slides", "Oasis Smoothies 15-mark question"]], "s342": [[4, "es", "Booklet p. 54", "Multiple choice, questions 1–4"], [4, "es", "Booklet p. 55", "Draw and explain: price taker and long-run equilibrium"], [3, "es", "Booklet p. 59", "Multiple choice, questions 5–7"]], "s343": [[5, "pp", "June 2019 Paper 1 Q3 (a) and (b)", "Long-run equilibrium of a firm in monopolistic competition"], [4, "pp", "June 2023 Paper 1 Q3(b)", "Short-run loss-making brownie baker diagram"]], "s344": [[8, "pp", "June 2010 Q9(b), Booklet p. 37", "Is the electricity market a cartel?"], [5, "pp", "June 2022 Paper 1 Q4", "Game theory model and tacit collusion"], [5, "pp", "June 2022 Paper 1 Q6(a)", "Three-firm concentration ratio"]], "s345": [[12, "pp", "June 2020 Paper 1 Q6(d), Booklet p. 72", "Is the rail network a natural monopoly?"], [15, "pp", "June 2020 Paper 1 Q6(e), Booklet p. 72", "Benefits of price discrimination to rail passengers"]], "s346": [[25, "pp", "June 2020 Paper 1 Q8, Booklet p. 65", "Likely costs of a monopsony in book retailing (Amazon)"]], "s347": [[15, "pp", "June 2022 Paper 1 Q6(e), Booklet p. 70", "Is the coffee shop market contestable?"]]};
+window.EXR0=EXR;const exRow=e=>{const m=e[2].match(/Booklet p\. ?(\d+)/),v=m&&P2V[+m[1]];return (v?'<a class="res" href="#view-b1-'+v+'-'+v+'">':'<div class="res">')+'<span class="src src-'+e[1]+'">'+SRCN[e[1]]+'</span><b>'+esc(e[3])+'</b><small>'+esc(e[2])+(e[0]?' · '+e[0]+' marks':'')+'</small>'+(v?'</a>':'</div>');};
+
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=k=>'<svg viewBox="0 0 56 56" aria-hidden="true">'+(ic[k]||ic.pt)+'</svg>';
+const main=document.getElementById('main');
+const hwFor=id=>HW.filter(h=>h.sec===id);
+const n=o=>o.s.length+o.b.length+(o.q||[]).length+hwFor(o.id).length+((window.EXR0||{})[o.id]||[]).length;
+const tabs=document.getElementById('tabs');
+function drawTabs(){tabs.innerHTML=cur===HOME?'':'<button class="tab" data-tab="" aria-selected="false">⌂ Home</button><span class="crumb">'+esc(cur.tab||cur.h||'')+'</span>';}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)location.hash=b.dataset.tab||'home';});
+const NAME='Y13 Economics';
+function home(){
+ if(cur===HOME){main.innerHTML='<h1>Year 13 Economics</h1><p class="lead">Edexcel A Level Economics A (9EC0), Theme 3: Business behaviour and the labour market. Choose a section.</p><div class="tiles">'+T.map(t=>'<button class="tile" data-tab="'+t.id+'">'+svg(t.k)+'<b>'+esc(t.tab)+'</b><span>'+esc(t.sp||'')+'</span></button>').join('')+'</div>';document.title='Year 13 Economics · Ms Wilson';return;}
+ if(cur.kind==='cal')return calView();if(cur.kind==='ass')return assView();if(cur.kind==='spec')return specView();if(cur.kind==='exstr')return examView();
+ main.innerHTML='<h1>'+esc(cur.h)+'</h1><p class="lead">'+esc(cur.lead)+'</p><div class="tiles sp">'+
+ cur.items.map(o=>{const c=n(o);return '<button class="tile" data-tab="'+o.id+'">'+(o.book?svg('book'):o.rev?svg('pt'):'<span class="spbig">'+esc(o.sp)+'</span>')+'<b>'+esc(o.t)+'</b><span class="count'+(c?'':' none')+'">'+(c?c+' resource'+(c>1?'s':''):'Nothing added yet')+'</span></button>';}).join('')+'</div>';
+ document.title=cur.h+' · '+NAME;
+}
+const slideRow=r=>r.f?'<a class="res" href="#view-'+r.deck+'-'+r.f+'-'+r.l+'"><b>'+esc(r.t||D[r.deck].t)+'</b><small>Slides '+r.f+'–'+r.l+' of '+esc(D[r.deck].t)+'</small></a>':'<a class="res" href="#view-'+r.deck+'"><b>'+esc(D[r.deck].t)+'</b><small>'+D[r.deck].n+' slides'+(D[r.deck].note?' · '+esc(D[r.deck].note):' · open in the app')+'</small></a>';
+const bookRow=r=>{const t=pgTxt(r.book,r.f,r.l);return '<a class="res" href="#view-'+r.book+'-'+r.f+'-'+r.l+'"><b>'+esc(r.t)+'</b><small>'+(t?t+' · ':'')+BOOK[r.book]+'</small></a>';};
+const box=(a,h,tag,row,msg)=>'<section class="box"><h2>'+h+' <i>'+tag+'</i></h2>'+(a.length?a.map(row).join(''):'<p class="empty">'+msg+'</p>')+'</section>';
+const scLink=s=>s.deck?'#view-'+s.deck+'-'+s.f+'-'+s.l:'#view-'+s.book+'-'+s.f+'-'+s.l;
+const hwRow=h=>'<div class="hwrow"><div class="hwt"><b>'+esc(h.l)+'</b><p>'+esc(h.task)+'</p></div><div class="go"><a class="btn o sm" href="#view-hw-'+h.p+'-'+h.pl+'">Open booklet pages '+h.p+'–'+h.pl+'</a><a class="btn ghost sm" href="'+scLink(h.sc)+'" title="'+esc(h.sc.t)+'">Scaffold</a><span>'+esc(h.sc.t)+'</span></div></div>';
+function detail(o){
+ const hws=hwFor(o.id);
+ main.innerHTML='<button class="back" id="back">← All '+esc(cur.h)+'</button><div class="head">'+(o.book?svg('book'):'<span class="spbig hd">'+esc(o.sp)+'</span>')+'<div>'+(o.book?'':'<span class="spc">'+esc(o.sp)+' · Edexcel A Level Economics A</span>')+'<h1>'+esc(o.t)+'</h1></div></div><p class="def">'+esc(o.d)+'</p><div class="cols">'+
+ (o.book?box(o.b,'Whole booklets','Every page',bookRow,''):
+ box(o.s,'Slides','Lessons',slideRow,o.note||'No slides yet.')+box(o.b,'Booklet pages','Each lesson',bookRow,'No booklet pages for this spec point yet.')+
+ '<section class="box practice"><h2>Homework <i>One longer question</i></h2>'+(hws.length?'<p class="read" style="margin-top:0">Write your answer in the Homework Booklet. Stuck? Open the scaffold.</p>'+hws.map(hwRow).join(''):'<p class="empty">No homework set for this spec point yet.</p>')+'</section>'+
+ ((EXR[o.id]||[]).length?'<section class="box practice"><h2>Exam questions <i>From the lessons and booklet</i></h2>'+EXR[o.id].map(exRow).join('')+'</section>':'')+'<section class="box practice"><h2>Exam practice <i>Timed, self-marked</i></h2>'+((o.q||[]).length?o.q.map(k=>'<div class="qcard"><div><span class="src src-'+Q[k].src+'">'+esc(SRCN[Q[k].src])+'</span><b>'+esc(Q[k].t)+'</b><small>'+esc(Q[k].srcl)+'</small><small>'+Q[k].m+' marks · '+MINS[Q[k].m]+' minutes · timed, then self-mark</small></div><button class="btn o" data-q="'+k+'">Answer</button></div>').join(''):'<p class="empty">No timed questions with a model answer for this spec point yet.</p>')+'</section>')+
+ '</div>';
+ document.getElementById('back').onclick=()=>{location.hash=cur.id;};
+ document.title=o.t+' · '+NAME;window.scrollTo(0,0);
+}
+let vIdx=0,vKey=null;
+function viewer(id){
+ let title,pages,sub,back=null,book=false,pack='';
+ const m=id.match(/^(b1|b23|hw)-(\d+)-(\d+)$/);
+ if(m){const f=+m[2],l=+m[3];book=true;pages=[];for(let p=f;p<=l;p++){const x=pn(m[1],p);pages.push({i:p-f,lab:x==null?'Booklet page':'Page '+x});}pack='p/'+m[1]+'-'+f+'-'+l+'.json';
+  for(const t of T)for(const o of t.items)for(const r of o.b)if(r.book===m[1]&&r.f===f&&r.l===l&&!title){title=(o.book?'':o.sp+' '+o.t+': ')+r.t;back=o.id;cur=t;}
+  for(const h of HW){if(m[1]==='hw'&&h.p===f&&h.pl===l&&!title){title=h.l;back=h.sec;}if(h.sc.book===m[1]&&h.sc.f===f&&h.sc.l===l&&!title){title='Scaffold: '+h.sc.t;back=h.sec;}}
+  if(back&&cur===HOME)for(const t of T)if(t.items.some(o=>o.id===back))cur=t;
+  if(!title&&m[1]==='b1'&&f===27){title='Extract 1: the German electricity market';back='s344';cur=T[3];}
+  title=title||BOOK[m[1]];sub=BOOK[m[1]];}
+ else{const dm=id.match(/^([a-z0-9]+)(?:-(\d+)-(\d+))?$/),k=dm&&dm[1];if(!k||!D[k])return false;const d=D[k],f=dm[2]?+dm[2]:1,l=dm[3]?+dm[3]:d.n;
+  book=!!d.doc;const lb=d.doc?'Page ':'Slide ';pages=[];for(let p=f;p<=l&&p<=d.n;p++)pages.push({i:p-1,lab:lb+p});pack='p/'+k+'.json';title=d.t;sub=d.doc?d.n+' pages':dm[2]?'Slides '+f+'–'+l+' of '+d.n:d.n+' slides';
+  for(const t of T)for(const o of t.items)for(const r of o.s)if(r.deck===k&&!back){back=o.id;cur=t;}
+  for(const h of HW)if(h.sc.deck===k&&h.sc.f===f&&h.sc.l===l){title='Scaffold: '+h.sc.t;back=h.sec;}
+  if(d.doc){back='exam';cur=T.find(t=>t.id==='exam');}
+  if(k==='ff'){back='ass-oct-mock';cur=T.find(t=>t.id==='assessments');}}
+ drawTabs();vKey=id;vIdx=0;
+ main.innerHTML='<button class="back" id="back">← Back</button><h1 class="vt">'+esc(title)+'</h1><p class="lead">'+esc(sub)+'</p>'+
+ '<div class="strip" id="strip" tabindex="0" aria-label="Pages">'+pages.map(p=>'<figure class="pg'+(book?' book':'')+'"><img alt="'+esc(p.lab)+'"></figure>').join('')+'</div>'+
+ '<p class="read" id="vload">Loading…</p><div class="vbar"><button class="btn ghost" id="vp">← Previous</button><span id="vc" class="vc"></span><button class="btn" id="vn">Next →</button></div>';
+ const st=document.getElementById('strip'),vc=document.getElementById('vc'),labs=pages.map(p=>p.lab);
+ const go=k=>{vIdx=Math.max(0,Math.min(pages.length-1,k));st.children[vIdx].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});};
+ const upd=()=>{const i=Math.round(st.scrollLeft/st.clientWidth);vIdx=Math.max(0,Math.min(pages.length-1,i));vc.textContent=labs[vIdx]+' · '+(vIdx+1)+' of '+pages.length;document.getElementById('vp').disabled=vIdx===0;document.getElementById('vn').disabled=vIdx===pages.length-1;};
+ st.addEventListener('scroll',()=>{clearTimeout(st._t);st._t=setTimeout(upd,60);});
+ document.getElementById('vp').onclick=()=>go(vIdx-1);document.getElementById('vn').onclick=()=>go(vIdx+1);
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(vIdx+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(vIdx-1);}});
+ document.getElementById('back').onclick=()=>{location.hash=window._prevHash||back||cur.id||'home';};
+ fetch(pack).then(r=>{if(!r.ok)throw 0;return r.json();}).then(arr=>{if(vKey!==id)return;let ok=0;st.querySelectorAll('img').forEach((im,j)=>{const v=arr[pages[j].i];if(typeof v==='string'){im.src='data:image/jpeg;base64,'+v;ok++;}});const e=document.getElementById('vload');if(e)e.remove();window._vloaded=ok;}).catch(()=>{const e=document.getElementById('vload');if(e){e.className='err';e.textContent='These pages could not load. Check your connection and try again.';}window._vloaded=-1;});
+ upd();document.title=title+' · '+NAME;window.scrollTo(0,0);
+ return true;
+}
+
+/* ---------- timed practice + self-marking (no AI marking) ---------- */
+let tId=0,tTot=0,tLeft=0,tRun=false,startTimer=()=>{};
+let strokes=[],mode='pen',typing=false,penSeen=false,cv=null,cx=null,ro=null;
+function padRedraw(){
+ const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+ cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';
+ for(const s of strokes){cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle='#1b2a33';cx.lineWidth=s.e?24:2.6;cx.beginPath();s.p.forEach((p,j)=>j?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke();}
+ cx.globalCompositeOperation='source-over';
+}
+function bindPad(){
+ cv=document.getElementById('cv');cx=cv.getContext('2d');let s=null;
+ const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen'&&!penSeen){penSeen=true;document.getElementById('pad').style.touchAction='pan-y';}if(penSeen&&e.pointerType==='touch')return;e.preventDefault();startTimer();cv.setPointerCapture(e.pointerId);s={e:mode==='erase',p:[pt(e)]};strokes.push(s);padRedraw();});
+ cv.addEventListener('pointermove',e=>{if(!s)return;const p=pt(e),q=s.p[s.p.length-1];s.p.push(p);cx.globalCompositeOperation=s.e?'destination-out':'source-over';cx.strokeStyle='#1b2a33';cx.lineWidth=s.e?24:2.6;cx.beginPath();cx.moveTo(q[0],q[1]);cx.lineTo(p[0],p[1]);cx.stroke();cx.globalCompositeOperation='source-over';});
+ const end=()=>{s=null;};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+ if(ro)ro.disconnect();ro=new ResizeObserver(padRedraw);ro.observe(cv);
+}
+const inked=()=>strokes.some(s=>!s.e);
+const tagHtml=t=>esc(t).replace(/\[(K|Ap|An|Ev)\]/g,(m0,g)=>'<span class="tg tg-'+g.toLowerCase()+'">'+g+'</span>');
+let pSaved={};try{pSaved=JSON.parse(localStorage.getItem('y13-self')||'{}')}catch(e){}
+function practice(k){
+ const x=Q[k];strokes=[];mode='pen';typing=false;const mins=MINS[x.m],last=pSaved[k];
+ main.innerHTML='<button class="back" id="back">← Back</button><span class="src src-'+x.src+'">'+esc(SRCN[x.src])+'</span><h1>'+esc(x.t)+'</h1><p class="lead">'+esc(x.srcl)+'. '+x.m+' marks · '+mins+' minutes. Read the extract, write your answer, then check it against the model answer.'+(last?' Last time you gave yourself '+last.mk+'/'+x.m+'.':'')+'</p>'+
+ (x.ctx?'<section class="extract"><h2>Extract</h2>'+x.ctx+'</section>':'')+'<p class="qtext">'+esc(x.q)+' <span class="mks">('+x.m+' marks)</span></p>'+
+ '<div class="tmr" id="tmr"><div><span class="tlab">Time</span><span id="tm" class="tm"></span></div><button class="btn o" id="tGo">Start timer</button><button class="btn ghost" id="tRe">Reset</button></div>'+
+ '<div class="tools"><button class="btn on" id="tPen">Pen</button><button class="btn" id="tErase">Eraser</button><button class="btn ghost" id="tUndo">Undo</button><button class="btn ghost" id="tClear">Clear</button><button class="btn ghost" id="tType">Type instead</button></div>'+
+ '<div class="pad'+(x.m>=12?' xl':x.m>=8?' lg':'')+'" id="pad"><canvas id="cv"></canvas></div><textarea id="ta" hidden placeholder="Type your answer here"></textarea>'+
+ '<div class="go"><button class="btn o" id="done">I’ve finished: show the model answer</button></div><div id="out"></div>';
+ const $=id=>document.getElementById(id),pen=$('tPen'),er=$('tErase');
+ $('back').onclick=()=>{location.hash=x.from;};
+ pen.onclick=()=>{mode='pen';pen.classList.add('on');er.classList.remove('on');};
+ er.onclick=()=>{mode='erase';er.classList.add('on');pen.classList.remove('on');};
+ $('tUndo').onclick=()=>{strokes.pop();if(cv)padRedraw();};
+ $('tClear').onclick=()=>{strokes=[];if(cv)padRedraw();};
+ $('tType').onclick=()=>{typing=!typing;$('pad').hidden=typing;$('ta').hidden=!typing;$('tType').textContent=typing?'Write instead':'Type instead';['tPen','tErase','tUndo','tClear'].forEach(i=>$(i).hidden=typing);if(!typing)padRedraw();};
+ $('ta').addEventListener('input',()=>startTimer());
+ clearInterval(tId);tTot=mins*60;tLeft=tTot;tRun=false;
+ const tm=$('tm'),tGo=$('tGo'),bx=$('tmr');
+ const fmt=v=>{const a=Math.abs(v);return (v<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');};
+ const paint=()=>{tm.textContent=tLeft===0?'Time’s up':fmt(tLeft);bx.classList.toggle('low',tLeft<=60&&tLeft>0);bx.classList.toggle('over',tLeft<=0);};
+ const go=()=>{if(tRun){clearInterval(tId);tRun=false;tGo.textContent='Resume';}else{tId=setInterval(()=>{tLeft--;paint();},1000);tRun=true;tGo.textContent='Pause';}};
+ tGo.onclick=go;$('tRe').onclick=()=>{clearInterval(tId);tRun=false;tLeft=tTot;tGo.textContent='Start timer';paint();};
+ startTimer=()=>{if(!tRun&&tLeft===tTot)go();};paint();
+ $('done').onclick=()=>{
+  const txt=$('ta').value.trim();if(typing?!txt:!inked()){$('out').innerHTML='<p class="err">Write your answer first.</p>';return;}
+  if(tRun){clearInterval(tId);tRun=false;tGo.textContent='Resume';}
+  const used=tTot-tLeft,uf=Math.floor(used/60)+' min '+(used%60)+' s',ck=x.ck;
+  $('done').hidden=true;
+  $('out').innerHTML='<section class="result">'+(used>0?'<p class="read">Time taken: '+uf+' (aim: '+mins+' min)'+(used>tTot?' · over time':'')+'</p>':'')+
+  '<h2 class="sub2">1. Read the model answer</h2><div class="model">'+tagHtml(x.model)+'</div><p class="keyl"><span class="tg tg-k">K</span> Knowledge <span class="tg tg-ap">Ap</span> Application <span class="tg tg-an">An</span> Analysis <span class="tg tg-ev">Ev</span> Evaluation</p><p class="keyl">'+esc(x.mnote)+'</p>'+
+  '<h2 class="sub2">2. Tick what YOUR answer does</h2><ul class="cklist">'+ck.map((c,i)=>'<li><label><input type="checkbox" data-ck="'+i+'">'+(c[0]?'<span class="tg tg-'+c[0].toLowerCase()+'">'+c[0]+'</span>':'')+'<span>'+esc(c[1])+'</span></label></li>').join('')+'</ul>'+
+  '<h2 class="sub2">3. Give yourself a mark</h2><div class="bands">'+x.bands.map(b=>'<p><b>'+esc(b[0])+'</b> '+esc(x.lv?b[1]:b[1]+(/^\d+$/.test(b[1])?' mark'+(b[1]==='1'?'':'s'):''))+'</p>').join('')+'</div>'+
+  '<p class="read" id="sug"></p><div class="mkrow">'+Array.from({length:x.m+1},(_,i)=>'<button class="mkb" data-mk="'+i+'">'+i+'</button>').join('')+'</div><div id="fin"></div></section>';
+  const boxes=[...document.querySelectorAll('[data-ck]')],sug=$('sug');
+  boxes.forEach(b=>b.onchange=()=>{const c=boxes.filter(b=>b.checked).length;sug.textContent=c?'Your ticks suggest about '+Math.round(c/boxes.length*x.m)+'/'+x.m+'. Use the mark breakdown above to decide.':'';});
+  document.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('[data-mk]').forEach(o=>o.classList.toggle('on',o===b));
+   const mk=+b.dataset.mk,miss=ck.filter((c,i)=>!boxes[i].checked);
+   pSaved[k]={mk,at:Date.now()};try{localStorage.setItem('y13-self',JSON.stringify(pSaved))}catch(e){}
+   $('fin').innerHTML='<div class="selfres"><div class="score">'+mk+' / '+x.m+'</div>'+(miss.length?'<h3>Next time, make sure:</h3><ul>'+miss.slice(0,2).map(c=>'<li>'+esc(c[1])+'</li>').join('')+'</ul>':'<p>You ticked everything. Check the model answer for anything you could make sharper.</p>')+'<div class="go"><button class="btn ghost" id="again">Try again</button></div></div>';
+   $('again').onclick=()=>practice(k);});
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+ };
+ bindPad();window.scrollTo(0,0);document.title=x.t+' · '+NAME;
+}
+main.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)location.hash='practice-'+b.dataset.q;});
+
+
+/* ---------- specification ---------- */
+const SPEC_PDF='https://qualifications.pearson.com/content/dam/pdf/A%20Level/Economics/2015/specification-and-sample-assessment-materials/A_Level_Econ_A_Spec.pdf';
+const SPEC_PAGE='https://qualifications.pearson.com/en/qualifications/edexcel-a-levels/economics-a-2015.html';
+function specView(){
+ const units=T.filter(t=>/^u3/.test(t.id));
+ main.innerHTML='<h1>Specification</h1><p class="lead">Pearson Edexcel Level 3 Advanced GCE in Economics A (9EC0). Year 13 covers Theme 3: Business behaviour and the labour market. Tap a spec point to open its slides, booklet pages and practice.</p>'+
+ '<div class="cols"><a class="res big" href="'+SPEC_PDF+'" target="_blank" rel="noopener"><b>Official specification (PDF) ↗</b><small>The full Pearson document, with every spec point in detail · opens on Pearson’s website</small></a><a class="res big" href="'+SPEC_PAGE+'" target="_blank" rel="noopener"><b>Pearson Economics A page ↗</b><small>Specification, sample papers and course materials</small></a></div>'+
+ units.map(u=>'<h2 class="sub2">'+esc(u.h)+'</h2><ul class="dl">'+u.items.filter(o=>!o.book).map(o=>'<li><span class="chip t-lesson">'+esc(o.sp)+'</span><div><a href="#'+o.id+'"><b>'+esc(o.t)+'</b></a></div></li>').join('')+'</ul>').join('')+
+ '<h2 class="sub2">How the A Level is examined</h2><div class="scroll"><table class="sow exams"><thead><tr><th>Paper</th><th>Title</th><th>Themes</th><th>Date</th></tr></thead><tbody><tr><td>9EC0 01</td><td>Paper 1: Markets and Business Behaviour</td><td>1 and 3</td><td>Monday 10 May 2027, morning, 2h</td></tr><tr><td>9EC0 02</td><td>Paper 2: The National and Global Economy</td><td>2 and 4</td><td>Monday 17 May 2027, afternoon, 2h</td></tr><tr><td>9EC0 03</td><td>Paper 3: Microeconomics and Macroeconomics</td><td>1 to 4</td><td>Monday 7 June 2027, morning, 2h</td></tr></tbody></table></div>';
+ document.title='Specification · '+NAME;
+}
+
+
+/* ---------- exam structure ---------- */
+const QT=[
+['5','Explain or calculate','K, Ap, An (no evaluation)','Define or identify the factor, apply it to the data, then analyse it. Use a diagram and explain it if you can.'],
+['8','Examine','K 2 · Ap 2 · An 2 · Ev 2','Two factors or reasons, with definitions and data from the extract. Chains of analysis, a diagram if possible, then two evaluation points or one developed one.'],
+['10','Assess','K 2 · Ap 2 · An 2 · Ev 4','The first question marked in levels. Needs deeper evaluation than the 8-marker: two well-developed evaluation points. Application can help you evaluate.'],
+['12','Discuss','K 2 · Ap 2 · An 4 · Ev 4','Two KAA points with detailed analysis and evaluation. Diagrams help the analysis.'],
+['15','Discuss','K 3 · Ap 3 · An 3 · Ev 6','Two KAA paragraphs and two detailed evaluation points. Depth of analysis and evaluation matters more than covering lots of points.'],
+['25','Evaluate','KAA 16 · Ev 9 (levels)','Choose the question you can answer best. Use definitions, your own examples, diagrams and a clear judgement for top marks. On Paper 3, bring in both micro and macro.']];
+const LVL={
+'10':{k:[['0','A completely inaccurate response.'],['Level 1 · 1–2','Isolated or imprecise knowledge; generic or irrelevant examples; descriptive, with no link between causes and consequences.'],['Level 2 · 3–4','Elements of knowledge; ideas applied in context but not to the broad elements of the question; narrow or lacking balance.'],['Level 3 · 5–6','Accurate knowledge; linked to the context with relevant, fully integrated examples; ideas applied to the broad elements of the question.']],
+ e:[['0','No evaluative comments.'],['Level 1 · 1–2','Generic evaluative comments with no supporting evidence or context; no logical chain of reasoning.'],['Level 2 · 3–4','Evaluation supported by relevant reasoning and the context; recognises different viewpoints and/or is critical of the evidence.']]},
+'12':{k:[['0','A completely inaccurate response.'],['Level 1 · 1–2','Isolated or imprecise knowledge; generic or irrelevant examples; descriptive, with no link between causes and consequences.'],['Level 2 · 3–5','Elements of knowledge; ideas applied in context but not to the broad elements of the question; chains of reasoning developed but may lack balance.'],['Level 3 · 6–8','Accurate knowledge; relevant, fully integrated examples; ideas carefully selected and applied; logical and coherent chains of reasoning.']],
+ e:[['0','No evaluative comments.'],['Level 1 · 1–2','Generic evaluative comments with no supporting evidence or context; no logical chain of reasoning.'],['Level 2 · 3–4','Evaluation supported by relevant reasoning and the context; recognises different viewpoints and/or is critical of the evidence.']]},
+'15':{k:[['0','A completely inaccurate response.'],['Level 1 · 1–3','Isolated or imprecise knowledge; generic or irrelevant examples; descriptive, with no link between causes and consequences.'],['Level 2 · 4–6','Elements of knowledge; ideas applied in context but not to the broad elements of the question; chains of reasoning developed but may lack balance.'],['Level 3 · 7–9','Accurate knowledge; relevant, fully integrated examples; ideas carefully selected and applied; logical and coherent chains of reasoning.']],
+ e:[['0','No evaluative comments.'],['Level 1 · 1–2','Generic evaluative comments with no supporting evidence or context; no logical chain of reasoning.'],['Level 2 · 3–4','Evaluation of alternatives that is unbalanced; some supporting evidence or context and a partly developed chain of reasoning.'],['Level 3 · 5–6','Evaluation supported by a relevant chain of reasoning and the context; recognises different viewpoints and/or is critical of the evidence.']]}};
+let lvlSel='10';
+function examView(){
+ const tbl=(rows)=>'<div class="scroll"><table class="sow exams lv"><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</tbody></table></div>';
+ main.innerHTML='<h1>Exam structure</h1><p class="lead">Edexcel A Level Economics A (9EC0): three papers, each 2 hours and 100 marks.</p>'+
+ '<div class="scroll"><table class="sow exams"><thead><tr><th>Paper</th><th>Content</th><th>Sections</th><th>Date</th></tr></thead><tbody>'+
+ '<tr><td><b>Paper 1</b><br>Markets and Business Behaviour</td><td>Themes 1 and 3 (micro)</td><td>A, B and C</td><td>Mon 10 May 2027, morning</td></tr>'+
+ '<tr><td><b>Paper 2</b><br>The National and Global Economy</td><td>Themes 2 and 4 (macro)</td><td>A, B and C</td><td>Mon 17 May 2027, afternoon</td></tr>'+
+ '<tr><td><b>Paper 3</b><br>Microeconomics and Macroeconomics</td><td>All four themes (synoptic)</td><td>A and B</td><td>Mon 7 June 2027, morning</td></tr></tbody></table></div>'+
+ '<h2 class="sub2">Papers 1 and 2</h2><ul class="dl">'+
+ '<li><span class="chip t-lesson">Section A</span><div><b>25 marks · about 25 to 30 minutes</b><small>Five questions worth 5 marks each: multiple choice, calculations and short answers. Use the data, watch the command word, check units and read graphs carefully.</small></div></li>'+
+ '<li><span class="chip t-lesson">Section B</span><div><b>50 marks · about 60 minutes</b><small>Data response questions (5, 8, 10, 12 and 15 marks) marked on Knowledge, Application, Analysis and Evaluation. Spend 5 to 10 minutes reading the extracts first: most of your application comes from them. The extracts now come in a separate source booklet, so you can keep them open beside your answer.</small></div></li>'+
+ '<li><span class="chip t-lesson">Section C</span><div><b>25 marks · about 30 to 35 minutes</b><small>Choose one of two essays and pick the one you can answer best.</small></div></li></ul>'+
+ '<h2 class="sub2">Paper 3</h2><ul class="dl"><li><span class="chip t-lesson">A and B</span><div><b>Two data response sections · about 1 hour each</b><small>Each has a 5, an 8 and a 12-mark question, answered as on Papers 1 and 2, then a choice of two 25-mark synoptic essays (spend about 35 minutes on it). No multiple choice. The essay must bring in both micro (prices, costs, profits, market structure, market failure) and macro (growth, unemployment, inflation, the balance of payments, government policy).</small></div></li></ul>'+
+ '<h2 class="sub2">Question types</h2><div class="scroll"><table class="sow exams"><thead><tr><th>Marks</th><th>Command word</th><th>Skills</th><th>How to answer</th></tr></thead><tbody>'+QT.map(q=>'<tr><td class="c"><b>'+q[0]+'</b></td><td>'+esc(q[1])+'</td><td>'+esc(q[2])+'</td><td>'+esc(q[3])+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<h2 class="sub2">Levels: how 10, 12 and 15-mark questions are marked</h2><div class="seg" role="tablist">'+['10','12','15'].map(k=>'<button data-lv="'+k+'" aria-selected="'+(lvlSel===k)+'">'+k+' marks</button>').join('')+'</div>'+
+ '<h3 class="qg">Knowledge, application and analysis</h3>'+tbl(LVL[lvlSel].k)+'<h3 class="qg">Evaluation</h3>'+tbl(LVL[lvlSel].e)+
+ '<p class="read">Examiners use “best fit” to choose the level, then the mark within it: a fully met level gets the top mark, a barely met one the bottom. Where a question asks you to use the data, you must refer to, interpret or analyse it.</p>'+
+ '<h2 class="sub2">Examiner advice from Pearson</h2><ul class="dl">'+[
+['Calculate','Check your final answer, show your working and include the £ sign where relevant.'],
+['Draw a diagram','Label the axes and every line clearly, in black pen. On AD/AS diagrams the vertical axis is the price level, not price.'],
+['Explain','Use the data and link your points with words like “because” and “therefore”. A definition on its own only earns knowledge marks.'],
+['Examine (8)','Two developed factors, each with evaluation. Without evaluation the most you can get is 6 out of 8. Spend no more than about 8 minutes.'],
+['Assess (10)','6 marks for knowledge, application and analysis, 4 for evaluation. One well-developed argument can reach full marks.'],
+['Discuss (12 and 15)','Depth beats breadth. The 15-marker is 9 marks KAA and 6 evaluation. You don’t need a conclusion.'],
+['Evaluate (25)','16 marks KAA and 9 evaluation. Two or three well-developed points and a supported judgement, not a summary. On Paper 3, include at least one micro and one macro point.'],
+['Numbers','Practise reading graphs and percentage-point changes.']].map(x=>'<li><span class="chip t-lesson">'+esc(x[0])+'</span><div><small style="color:var(--ink);font-size:15px">'+esc(x[1])+'</small></div></li>').join('')+'</ul>'+
+ '<h2 class="sub2">Grade boundaries, summer 2026</h2><p class="read">Out of 335. Papers 1 and 2 are scaled by 1.1725 and Paper 3 by 1.005 before they are added up.</p><div class="scroll"><table class="sow exams" style="min-width:0"><thead><tr><th>A*</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody><tr><td class="c">288</td><td class="c">265</td><td class="c">230</td><td class="c">195</td><td class="c">160</td><td class="c">126</td></tr></tbody></table></div><p class="note">Boundaries change every year. Source: Pearson, GCE Economics A assessment support (November 2026).</p>'+
+ '<h2 class="sub2">Full guides</h2><div class="cols"><a class="res big" href="#view-tech"><b>Exam technique: A Level papers</b><small>Physics & Maths Tutor guide to every question type · 8 pages</small></a><a class="res big" href="#view-lvl"><b>Levels-based marking guidance</b><small>Pearson’s official levels for 10, 12 and 15-mark questions · 8 pages</small></a><a class="res big" href="https://qualifications.pearson.com/en/about-us/qualification-brands/edexcel.updates.html?article=%2Fcontent%2Fdemo%2Fen%2Fnews-policy%2Fsubject-updates%2Feconomics%2Fgce-economics-a-assessment-support" target="_blank" rel="noopener"><b>Pearson assessment support ↗</b><small>Examiner advice, source booklets and grade boundaries · opens on Pearson’s website</small></a></div>';
+ document.title='Exam structure · '+NAME;
+}
+main.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvlSel=b.dataset.lv;const y=window.scrollY;examView();window.scrollTo(0,y);});
+
+/* ---------- January mock: topic list (Paper 1) + feedforward ---------- */
+const TL1=[['1.1.1','Economics as a social science','Thinking like an economist, use of models, ceteris paribus, why controlled experiments are hard'],['1.1.2','Positive and normative statements','Telling them apart; the role of value judgements'],['1.1.3','The economic problem','Scarcity, opportunity cost, factors of production, renewable and non-renewable resources'],['1.1.4','Production possibility frontiers','Opportunity cost, efficient and inefficient points, movements v shifts, growth, capital v consumer goods'],['1.1.5','Specialisation and the division of labour','Adam Smith, advantages and disadvantages, functions of money'],['1.1.6','Free market, mixed and command economies','Advantages and disadvantages; views of Smith, Hayek and Marx; the role of the state'],['1.2.1','Rational decision making','Consumers maximise utility, firms maximise profit'],['1.2.2','Demand','Movements v shifts, causes of shifts, diminishing marginal utility'],['1.2.3','Price, income and cross elasticities of demand','PED, YED and XED formulae and values, determinants, PED and total revenue, use to firms and government'],['1.2.4','Supply','Movements v shifts, causes of shifts'],['1.2.5','Elasticity of supply','PES formula and values, determinants, short run v long run'],['1.2.6','Price determination','Equilibrium, excess demand and supply, joint, composite and derived demand, joint supply'],['1.2.7','Price mechanism','Rationing, incentive and signalling functions'],['1.2.8','Consumer and producer surplus','Diagrams and the effect of price changes on each'],['1.2.9','Indirect taxes and subsidies','Specific v ad valorem taxes, incidence on consumers and producers, tax revenue, cost of a subsidy'],['1.2.10','Alternative views of consumer behaviour','Why consumers may not act rationally: influence of others, habit, weakness at computation'],['1.3.1','Types of market failure','Externalities, under-provision of public goods, information gaps'],['1.3.2','Externalities','Private, external and social costs and benefits; positive and negative externality diagrams; welfare loss'],['1.3.3','Public goods','Non-rivalry, non-excludability, free-rider problem, quasi-public goods'],['1.3.4','Information gaps','Symmetric and asymmetric information and how they cause misallocation'],['1.4.1','Government intervention','Indirect taxes, subsidies, maximum and minimum prices, pollution permits, state provision, information, regulation; pros and cons of each'],['1.4.2','Government failure','Distorted price signals, unintended consequences, administrative costs, information gaps']];
+const TL3=[['3.1.1','Sizes and types of firms','Why firms stay small or grow, the principal–agent problem, public v private sector, profit v not-for-profit'],['3.1.2','Business growth','Organic growth; horizontal, vertical and conglomerate integration; advantages, disadvantages and constraints on growth'],['3.1.3','Demergers','Why firms demerge and the impact on the business, workers and consumers'],['3.2.1','Business objectives','Profit maximisation (MC = MR), revenue maximisation (MR = 0), sales maximisation (AC = AR), satisficing; diagrams'],['3.3.1','Revenue','Total, average and marginal revenue; link between revenue and PED'],['3.3.2','Costs','Fixed and variable, total, average and marginal costs; diminishing returns; short-run v long-run costs; cost calculations'],['3.3.3','Economies and diseconomies of scale','Internal and external economies, diseconomies, minimum efficient scale'],['3.3.4','Normal profits, supernormal profits and losses','Profit and loss areas on diagrams; short-run and long-run shut-down points'],['3.4.1','Efficiency','Allocative (P = MC), productive (minimum AC), dynamic and X-inefficiency (Booklet 1 p3–6)'],['3.4.4 (a) and (b) only','Oligopoly','(a) Characteristics of oligopoly. (b) Calculation of n-firm concentration ratios and their significance. Revise these two spec points only; collusion, game theory and price/non-price competition are not on this paper (Booklet 1 p18–22)'],['3.4.5 (a) only','Monopoly','(a) Characteristics and barriers to entry; market power; profit-maximising diagram with supernormal profit, showing on the diagram why a monopoly is allocatively (P > MC) and productively (not at minimum AC) inefficient. Not on this paper: price discrimination (b), costs and benefits of monopoly (c) and natural monopoly (d) (Booklet 1 p7–17)']];
+const TLX=['3.4.2 Perfect competition','3.4.3 Monopolistic competition','3.4.4 Oligopoly beyond the basics: collusion, kinked demand curve, game theory and pricing strategies','3.4.5 Natural monopoly, price discrimination, and costs and benefits of monopoly','3.4.6 Monopsony','3.4.7 Contestability','3.5 Labour markets','3.6 Government intervention in markets (competition policy, regulation, nationalisation)'];
+let rag={};try{rag=JSON.parse(localStorage.getItem('y13-rag')||'{}')}catch(e){}
+const ragCell=code=>'<td class="rag">'+['R','A','G'].map(v=>'<button class="rg rg-'+v+(rag[code]===v?' on':'')+'" data-rag="'+esc(code)+'" data-v="'+v+'" aria-pressed="'+(rag[code]===v)+'" aria-label="'+({R:'Red',A:'Amber',G:'Green'})[v]+' for '+esc(code)+'">'+v+'</button>').join('')+'</td>';
+const tlTable=rows=>'<div class="scroll sowwrap tl"><table class="sow tlt"><thead><tr><th>Spec</th><th>Topic</th><th>What you need to know</th><th>Confidence</th></tr></thead><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th><td><b>'+esc(r[1])+'</b></td><td>'+esc(r[2])+'</td>'+ragCell(r[0])+'</tr>').join('')+'</tbody></table></div>';
+function mockView(){
+ const bk2='<button class="back" id="back">← All assessments</button>';
+ const c={R:0,A:0,G:0};Object.values(rag).forEach(v=>c[v]!==undefined&&c[v]++);
+ main.innerHTML='<button class="back" id="back">← January mock</button><span class="chip t-ass">Revision list</span><h1>January mock: Paper 1 topic list</h1>'+
+ '<p class="lead" style="margin-bottom:10px">Paper 1 (Markets and Business Behaviour) can test all of Theme 1 and the Theme 3 topics listed below. Rate each topic Red, Amber or Green and revise the reds first. Your ratings are saved on this device only.</p>'+
+ '<p class="read">'+(c.R+c.A+c.G?'You have rated '+(c.R+c.A+c.G)+' topics: '+c.R+' red, '+c.A+' amber, '+c.G+' green.':'Tap R, A or G for each topic.')+'</p>'+
+ '<h3 class="qg">Theme 1: Introduction to markets and market failure</h3><p class="read">All of Theme 1 can come up on Paper 1, across Sections A, B and C.</p>'+tlTable(TL1)+
+ '<h3 class="qg">Theme 3: Business behaviour</h3><p class="read">Everything below is taught before the mock. Revise every topic <b>in full</b>, except oligopoly and monopoly: for those, revise only the spec points listed.</p>'+tlTable(TL3)+
+ '<h3 class="qg">Not on this paper</h3><p class="read">These Theme 3 topics are not tested on Paper 1 in January:</p><ul class="nolist">'+TLX.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+ document.getElementById('back').onclick=()=>{location.hash='ass-jan-mock';};document.title='January mock topic list · '+NAME;
+}
+const EXD={p1:['Paper 1: Markets and Business Behaviour','9EC0 01','Themes 1 and 3','Monday 10 May 2027','Morning','2 hours'],p2:['Paper 2: The National and Global Economy','9EC0 02','Themes 2 and 4','Monday 17 May 2027','Afternoon','2 hours'],p3:['Paper 3: Microeconomics and Macroeconomics','9EC0 03','Themes 1 to 4','Monday 7 June 2027','Morning','2 hours']};
+function assDetail(key){
+ const bk2='<button class="back" id="back">← All assessments</button>';
+ if(key==='jan-mock-topics'){mockView();window.scrollTo(0,0);return true;}
+ const card=(href,t,sub)=>href?'<a class="res big" href="'+href+'"><b>'+t+'</b><small>'+sub+'</small></a>':'<div class="res big off"><b>'+t+'</b><small>'+sub+'</small></div>';
+ if(key==='jan-mock'){const c={R:0,A:0,G:0};Object.values(rag).forEach(v=>c[v]!==undefined&&c[v]++);
+  main.innerHTML=bk2+'<span class="chip t-ass">Mock exam</span><h1>Year 13 January mock</h1><p class="lead">Weeks of 18 and 25 January 2027. Your exact paper times will be on your mock timetable. Everything you need to prepare is below.</p><div class="cols">'+
+  card('#ass-jan-mock-topics','Revision list: Paper 1 topic list','Every topic that can come up, with Red, Amber, Green self-rating'+(c.R+c.A+c.G?' · you have rated '+(c.R+c.A+c.G):''))+
+  card('#view-reva','Revision slides: Section A practice','Calculations, multiple choice and diagrams for Theme 3.4 · '+D.reva.n+' slides')+
+  card('','Booster slides','Not added yet')+
+  card('#calendar','Revision weeks','Buffer week of 11 January, then the mocks')+'</div>';document.title='January mock · '+NAME;}
+ else 
+ if(key==='oct-mock'){main.innerHTML=bk2+'<span class="chip t-ass">Mock exam</span><h1>Year 13 October mock</h1><p class="lead">Week of 5 October 2026. Section B (Micro, 50 marks): 2a CMA investigation (5), 2b imperfect information (8), 2c benefits of mergers (12), 2d Hinkley Point C private and external costs (25).</p><div class="cols"><a class="res big" href="#view-ff"><b>Feedforward slides: Section B (Micro)</b><small>How the year group did, the model answers, exemplars and exam technique for moving up a level · '+D.ff.n+' slides</small></a>'+card('','Booster slides','Not added yet')+'<a class="res big" href="#ass-jan-mock"><b>Next: the January mock</b><small>Revision list and what to revise</small></a></div>';document.title='October mock · '+NAME;}
+ else if(EXD[key]){const e=EXD[key];main.innerHTML=bk2+'<span class="chip t-ass">A Level exam</span><h1>'+esc(e[0])+'</h1><p class="lead">Pearson Edexcel A Level Economics A, '+esc(e[1])+'.</p><div class="scroll"><table class="sow exams"><tbody><tr><th>Date</th><td>'+esc(e[3])+'</td></tr><tr><th>Session</th><td>'+esc(e[4])+'</td></tr><tr><th>Length</th><td>'+esc(e[5])+'</td></tr><tr><th>Content</th><td>'+esc(e[2])+'</td></tr></tbody></table></div><p class="note">Source: Pearson Edexcel GCE Summer 2027 examination timetable (final).</p><div class="cols"><a class="res big" href="#spec"><b>Specification</b><small>Every Theme 3 spec point, and the official Pearson document</small></a></div>';document.title=e[0]+' · '+NAME;}
+ else return false;
+ document.getElementById('back').onclick=()=>{location.hash='assessments';};window.scrollTo(0,0);return true;
+}
+main.addEventListener('click',e=>{const b=e.target.closest('[data-rag]');if(!b)return;const k=b.dataset.rag,v=b.dataset.v;if(rag[k]===v)delete rag[k];else rag[k]=v;try{localStorage.setItem('y13-rag',JSON.stringify(rag))}catch(err){}const y=window.scrollY;mockView();window.scrollTo(0,y);});
+
+/* ---------- dates: fixed school and exam dates, plus teacher-added dates ---------- */
+const FIXED=[
+{key:'oct-mock',date:'2026-10-05',wk:1,title:'Year 13 October mock',kind:'mock',det:1,topic:'Feedforward slides'},
+{key:'rp1o',date:'2026-10-26',wk:1,title:'RP1 (O)',kind:'rp'},
+{key:'rp1c',date:'2026-11-09',wk:1,title:'RP1 (C)',kind:'rp'},
+{key:'ptc1',date:'2026-11-16',wk:1,title:'Parent–teacher conferences (PTC)',kind:'rp'},
+{key:'jan-mock',date:'2027-01-18',wk:2,title:'Year 13 January mock',kind:'mock',det:1,topic:'Revision list and booster slides'},
+{key:'rp2c',date:'2027-02-15',wk:1,title:'RP2 (C)',kind:'rp'},
+{key:'ptc2',date:'2027-02-22',wk:1,title:'Parent–teacher conferences (PTC)',kind:'rp'},
+{key:'p1',det:1,date:'2027-05-10',title:'A Level Paper 1: Markets and Business Behaviour (9EC0 01)',kind:'exam',topic:'Morning · 2 hours'},
+{key:'p2',det:1,date:'2027-05-17',title:'A Level Paper 2: The National and Global Economy (9EC0 02)',kind:'exam',topic:'Afternoon · 2 hours'},
+{key:'p3',det:1,date:'2027-06-07',title:'A Level Paper 3: Microeconomics and Macroeconomics (9EC0 03)',kind:'exam',topic:'Morning · 2 hours'}
+];
+const FIXEV=[
+{key:'h-oct',date:'2026-10-12',end:'2026-10-16',title:'October half term',type:'hol'},
+{key:'h-nat',date:'2026-12-02',end:'2026-12-04',title:'UAE National Day holidays',type:'hol'},
+{key:'h-win',date:'2026-12-14',end:'2027-01-01',title:'Winter holidays',type:'hol'},
+{key:'h-ram',date:'2027-02-08',title:'Ramadan begins (expected)',type:'event'},
+{key:'h-eidf',date:'2027-03-08',end:'2027-03-12',title:'Eid Al Fitr (expected)',type:'hol'},
+{key:'h-spr',date:'2027-04-05',end:'2027-04-09',title:'Spring holidays',type:'hol'},
+{key:'h-eida',date:'2027-05-17',end:'2027-05-18',title:'Eid Al Adha',type:'hol'}
+];
+let db=null,canEdit=false,dbState='wait',EV=[],AS=[],HID=[],subbed=false,calM=null;
+const TYPES={lesson:'Lesson',hw:'Homework due',hol:'Holiday',event:'School event',other:'Other'};
+const AKINDS={mock:'Mock exam',exam:'A Level exam',rp:'RP / PTC',test:'Test',hw:'Assessed homework',other:'Other'};
+const pad2=v=>String(v).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const okDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||''));
+const nice=v=>{if(!okDate(v))return '';const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});};
+const until=v=>{const d=Math.round((new Date(v+'T12:00:00')-new Date(iso(new Date())+'T12:00:00'))/864e5);return d===0?'Today':d===1?'Tomorrow':d>1?'In '+d+' days':d===-1?'Yesterday':-d+' days ago';};
+const rows=snap=>snap.docs.map(d=>Object.assign({id:d.id},d.data())).filter(r=>okDate(r.date)).sort((a,b)=>a.date<b.date?-1:1);
+const whenTxt=a=>a.wk===2?'Weeks of '+nice(a.date)+' and '+nice(iso(new Date(new Date(a.date+'T12:00:00').getTime()+7*864e5))):a.wk?'Week of '+nice(a.date):nice(a.date);
+const hidden=k=>HID.some(h=>h.key===k);
+const allAS=()=>FIXED.filter(a=>!hidden(a.key)).map(a=>Object.assign({fixed:1},a)).concat(AS).sort((a,b)=>a.date<b.date?-1:1);
+const allEV=()=>FIXEV.filter(a=>!hidden(a.key)).map(a=>Object.assign({fixed:1},a)).concat(EV);
+function startData(){
+ if(subbed)return;subbed=true;
+ const t=setTimeout(()=>{if(dbState==='wait'){dbState='slow';redraw();}},10000);
+ try{if(!(window.claude&&claude.use)){dbState='none';clearTimeout(t);return;}}catch(e){dbState='none';return;}
+ claude.use('user').then(u=>u&&u.canEdit?u.canEdit():false).then(v=>{canEdit=!!v;redraw();}).catch(()=>{});
+ claude.use('db').then(d=>{
+  if(!d){dbState='none';clearTimeout(t);redraw();return;}
+  db=d;const fin=()=>{clearTimeout(t);dbState='ok';redraw();};
+  const err=()=>{clearTimeout(t);dbState='err';redraw();};
+  d.collection('events').onSnapshot(s=>{EV=rows(s);fin();},err);
+  d.collection('assessments').onSnapshot(s=>{AS=rows(s);fin();},err);
+  d.collection('hidden').onSnapshot(s=>{HID=s.docs.map(x=>Object.assign({id:x.id},x.data()));fin();},err);
+ }).catch(()=>{dbState='none';clearTimeout(t);redraw();});
+}
+function redraw(){if(!(cur.kind==='cal'||cur.kind==='ass')||(cur.kind==='cal'&&calMode==='sow'))return;if(location.hash.slice(1).match(/^(view|practice)-/))return;const keep=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('form');if(keep)return;cur.kind==='cal'?calView():assView();}
+const status=()=>dbState==='err'?'<p class="err">Extra dates could not be loaded. The school and exam dates below are still correct.</p>':dbState==='slow'?'<p class="read">Still loading extra dates… check your connection.</p>':dbState==='wait'?'<p class="read">Loading dates…</p>':'';
+const delBtn=x=>canEdit&&db?'<button class="btn ghost sm" data-del="'+(x.fixed?'fixed/'+esc(x.key):(x.col+'/'+esc(x.id)))+'">Delete</button>':'';
+function onDay(day){const out=[];for(const e of allEV()){const end=okDate(e.end)&&e.end>e.date?e.end:e.date;if(day>=e.date&&day<=end)out.push({t:e.title,c:'t-'+(TYPES[e.type]?e.type:'other')});}for(const a of allAS()){const end=a.wk?iso(new Date(new Date(a.date+'T12:00:00').getTime()+((a.wk-1)*7+4)*864e5)):a.date;if(day>=a.date&&day<=end)out.push({t:a.title,c:'t-ass'});}return out;}
+let calMode='month';
+const calSwitch=()=>'<div class="seg" role="tablist"><button data-cm="month" aria-selected="'+(calMode==='month')+'">Month</button><button data-cm="sow" aria-selected="'+(calMode==='sow')+'">Scheme of work</button></div>';
+function calView(){
+ startData();
+ if(calMode==='sow'){main.innerHTML='<h1>Calendar</h1>'+calSwitch()+'<div id="sowbox"></div>';sowView(document.getElementById('sowbox'));document.title='Scheme of work · '+NAME;return;}
+ if(!calM){const d=new Date();calM=new Date(d.getFullYear(),d.getMonth(),1);}
+ const y=calM.getFullYear(),m=calM.getMonth(),first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),today=iso(new Date());
+ let cells='';for(let i=0;i<first;i++)cells+='<div class="cd off"></div>';
+ for(let d=1;d<=days;d++){const k=y+'-'+pad2(m+1)+'-'+pad2(d),its=onDay(k);cells+='<div class="cd'+(k===today?' now':'')+'"><span class="dn">'+d+'</span>'+its.slice(0,3).map(x=>'<span class="chip '+x.c+'">'+esc(x.t)+'</span>').join('')+(its.length>3?'<span class="more">+'+(its.length-3)+'</span>':'')+'</div>';}
+ const up=allEV().map(e=>({d:e.date,end:e.end,t:e.title,k:TYPES[e.type]||'Other',c:'t-'+(TYPES[e.type]?e.type:'other'),id:e.id,key:e.key,fixed:e.fixed,col:'events'})).concat(allAS().map(a=>({d:a.date,t:a.title,wk:a.wk,k:AKINDS[a.kind]||'Assessment',c:'t-ass',id:a.id,key:a.key,fixed:a.fixed,det:a.det,col:'assessments'}))).filter(x=>(okDate(x.end)&&x.end>x.d?x.end:x.d)>=today).sort((a,b)=>a.d<b.d?-1:1);
+ main.innerHTML='<h1>Calendar</h1>'+calSwitch()+'<p class="lead">Every key date for Year 13 Economics: holidays, mocks, RPs and the A Level exams.</p>'+status()+
+ '<div class="calbar"><button class="btn ghost" id="cp" aria-label="Previous month">←</button><h2 class="mon">'+calM.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</h2><button class="btn ghost" id="cn" aria-label="Next month">→</button></div>'+
+ '<div class="cal"><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b><b>Sat</b><b>Sun</b>'+cells+'</div>'+
+ '<div class="key"><span class="chip t-lesson">Lesson</span><span class="chip t-hw">Homework</span><span class="chip t-hol">Holiday</span><span class="chip t-event">School event</span><span class="chip t-ass">Assessment</span></div>'+
+ (canEdit&&db?'<details class="add"><summary>Add a date</summary><form id="evf"><label>Date<input type="date" name="date" required></label><label>End date (optional)<input type="date" name="end"></label><label class="w">What is it?<input name="title" required maxlength="120" placeholder="e.g. Homework 4 due"></label><label>Type<select name="type">'+Object.entries(TYPES).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><button class="btn o">Save date</button><p class="fmsg"></p></form></details>':'')+
+ '<h2 class="sub2">Coming up</h2>'+(up.length?'<ul class="dl">'+up.map(x=>'<li><span class="chip '+x.c+'">'+esc(x.k)+'</span><div>'+(x.det?'<a href="#ass-'+esc(x.key)+'"><b>'+esc(x.t)+'</b></a>':'<b>'+esc(x.t)+'</b>')+'<small>'+(x.wk?whenTxt({wk:x.wk,date:x.d}):nice(x.d)+(okDate(x.end)&&x.end>x.d?' to '+nice(x.end):''))+' · '+until(x.d)+'</small></div>'+delBtn(x)+'</li>').join('')+'</ul>':'<p class="empty">No dates coming up.</p>');
+ document.getElementById('cp').onclick=()=>{calM=new Date(y,m-1,1);calView();};
+ document.getElementById('cn').onclick=()=>{calM=new Date(y,m+1,1);calView();};
+ bindForm('evf','events',f=>({date:f.date.value,end:f.end.value||'',title:f.title.value.trim(),type:f.type.value}));
+ document.title='Calendar · '+NAME;
+}
+function assView(){
+ startData();const today=iso(new Date()),A=allAS(),next=A.filter(a=>a.date>=today),past=A.filter(a=>a.date<today).reverse();
+ const card=a=>'<li><span class="chip t-ass">'+esc(AKINDS[a.kind]||'Assessment')+'</span><div><b>'+esc(a.title)+'</b><small>'+whenTxt(a)+' · '+until(a.date)+(a.topic?' · '+esc(a.topic):'')+'</small>'+(a.notes?'<p class="nt">'+esc(a.notes)+'</p>':'')+'</div>'+(a.det?'<a class="btn o sm" href="#ass-'+esc(a.key)+'">Details</a>':'')+delBtn(Object.assign({col:'assessments'},a))+'</li>';
+ const hid=canEdit&&db?FIXED.concat(FIXEV).filter(x=>hidden(x.key)):[];
+ main.innerHTML='<h1>Assessments</h1><p class="lead">Mocks, RPs, parent–teacher conferences and the 2027 A Level exams. Open an assessment’s details to see what it covers and how to prepare. They also appear on the calendar.</p>'+status()+
+ '<h2 class="sub2">Coming up</h2>'+(next.length?'<ul class="dl">'+next.map(card).join('')+'</ul>':'<p class="empty">No assessments coming up.</p>')+
+ (canEdit&&db?'<details class="add"><summary>Add an assessment</summary><form id="asf"><label>Date<input type="date" name="date" required></label><label>Type<select name="kind">'+Object.entries(AKINDS).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select></label><label class="w">Title<input name="title" required maxlength="120" placeholder="e.g. Year 13 January mock, Paper 1"></label><label class="w">Topics covered<input name="topic" maxlength="200" placeholder="e.g. Themes 1 and 3"></label><label class="w">Notes for students<textarea name="notes" maxlength="600" rows="3"></textarea></label><button class="btn o">Save assessment</button><p class="fmsg"></p></form></details>':'')+
+ '<h2 class="sub2">A Level exams, summer 2027</h2><div class="scroll"><table class="sow exams"><thead><tr><th>Code</th><th>Paper</th><th>Date</th><th>Session</th><th>Length</th></tr></thead><tbody><tr><td>9EC0 01</td><td>Paper 1: Markets and Business Behaviour</td><td>Monday 10 May 2027</td><td>Morning</td><td>2h</td></tr><tr><td>9EC0 02</td><td>Paper 2: The National and Global Economy</td><td>Monday 17 May 2027</td><td>Afternoon</td><td>2h</td></tr><tr><td>9EC0 03</td><td>Paper 3: Microeconomics and Macroeconomics</td><td>Monday 7 June 2027</td><td>Morning</td><td>2h</td></tr></tbody></table></div><p class="note">Source: Pearson Edexcel GCE Summer 2027 examination timetable (final).</p>'+
+ (past.length?'<h2 class="sub2">Past assessments</h2><ul class="dl past">'+past.map(card).join('')+'</ul>':'')+
+ (hid.length?'<h2 class="sub2">Hidden dates (only you see this)</h2><ul class="dl past">'+hid.map(x=>'<li><div><b>'+esc(x.title)+'</b><small>'+nice(x.date)+'</small></div><button class="btn ghost sm" data-restore="'+esc(x.key)+'">Restore</button></li>').join('')+'</ul>':'');
+ bindForm('asf','assessments',f=>({date:f.date.value,kind:f.kind.value,title:f.title.value.trim(),topic:f.topic.value.trim(),notes:f.notes.value.trim()}));
+ document.title='Assessments · '+NAME;
+}
+function bindForm(id,col,read){
+ const f=document.getElementById(id);if(!f)return;
+ f.addEventListener('submit',async e=>{e.preventDefault();const msg=f.querySelector('.fmsg'),b=f.querySelector('button');const v=read(f);
+  if(!v.title){msg.textContent='Add a title.';return;}if(!okDate(v.date)){msg.textContent='Choose a date.';return;}
+  if(!db){msg.textContent='Saving needs you to be signed in to Claude.';return;}
+  b.disabled=true;msg.textContent='Saving…';
+  try{await db.collection(col).add(v);f.reset();msg.textContent='Saved.';document.activeElement&&document.activeElement.blur();setTimeout(redraw,50);}
+  catch(err){msg.textContent=err&&err.code==='invalid_argument'?'Only the teacher can add dates.':err&&err.code==='quota_exceeded'?'The calendar is full. Delete some old dates first.':'That didn’t save. Try again.';}
+  b.disabled=false;});
+}
+main.addEventListener('click',e=>{const c=e.target.closest('[data-cm]');if(c){calMode=c.dataset.cm;calView();}});
+main.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!db)return;
+ if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Tap again to delete';setTimeout(()=>{if(b.isConnected){b.dataset.armed='';b.textContent='Delete';}},4000);return;}
+ b.disabled=true;const p=b.dataset.del;try{if(p.startsWith('fixed/'))await db.collection('hidden').add({key:p.slice(6)});else await db.doc(p).delete();}catch(err){b.textContent='Couldn’t delete';}});
+main.addEventListener('click',async e=>{const b=e.target.closest('[data-restore]');if(!b||!db)return;b.disabled=true;try{for(const h of HID.filter(h=>h.key===b.dataset.restore))await db.doc('hidden/'+h.id).delete();}catch(err){b.textContent='Couldn’t restore';}});
+
+/* ---------- scheme of work (Y13 long-term plan) ---------- */
+const SOW=[["2026-08-31", "T1", "", "September Assessment", "3.1.1 Sizes and types of firms", "", "", "lesson"], ["2026-09-07", "", "", "3.1.1 Sizes and types of firms", "3.1.2 Business growth", "", "", "lesson"], ["2026-09-14", "", "", "3.1.2 Business growth", "3.1.3 Demergers", "", "", "lesson"], ["2026-09-21", "", "", "Costs", "Costs", "", "", "lesson"], ["2026-09-28", "", "", "Economies and diseconomies of scale", "Economies and diseconomies of scale", "", "", "lesson"], ["2026-10-05", "", "", "mock:Assessment", "", "", "", "exam"], ["2026-10-12", "", "", "hol:October half term", "", "", "", "hol"], ["2026-10-19", "", "", "hol:No lessons", "", "", "", "hol"], ["2026-10-26", "", "RP1 (O)", "Revenue", "Revenue", "", "", "lesson"], ["2026-11-02", "", "", "Business objectives: profit and sales maximisation", "Business objectives: satisficing", "", "", "lesson"], ["2026-11-09", "", "RP1 (C)", "Business objectives: 25-mark plan", "Business objectives", "", "Homework 1: June 2017 Q8", "lesson"], ["2026-11-16", "", "PTC", "Normal and supernormal profit", "Efficiency", "", "", "lesson"], ["2026-11-23", "", "", "Monopoly: characteristics and barriers to entry", "Monopoly: market power and the profit-maximising diagram", "", "Homework 2: June 2022 Q7", "lesson"], ["2026-11-30", "", "", "Oligopoly 1: characteristics and concentration ratios", "No lesson (UAE National Day)", "", "", "lesson"], ["2026-12-07", "", "", "Oligopoly 2: collusion and cartels", "Oligopoly 3: kinked demand and game theory", "", "Christmas homework (due 4 Jan)", "lesson"], ["2026-12-14", "", "", "hol:Term break until Mon 4 Jan", "", "", "", "hol"], ["2027-01-04", "T2", "", "Perfect competition 1", "Perfect competition 2", "", "Homework 3 due", "draft"], ["2027-01-11", "", "", "Monopolistic competition", "Monopsony", "", "", "draft"], ["2027-01-18", "", "", "mock:Mocks", "", "", "", "exam"], ["2027-01-25", "", "", "mock:Mocks", "", "", "", "exam"], ["2027-02-01", "", "", "Natural monopoly and price discrimination", "Contestable markets", "", "Homework 4: June 2019 Q8", "draft"], ["2027-02-08", "", "", "3.5.1 Demand for labour", "3.5.2 Supply of labour", "", "Homework 5: June 2021 Q8", "draft"], ["2027-02-15", "", "RP2 (C)", "3.5.3 Wage determination", "3.5.3 Wage determination: minimum wage", "", "", "draft"], ["2027-02-22", "", "PTC", "3.6.1 Government intervention", "3.6.1 Government intervention", "", "Homework 6: June 2024 Q8", "draft"], ["2027-03-01", "", "", "3.6.2 Impact of government intervention", "3.6 25-mark practice", "", "", "draft"], ["2027-03-08", "", "", "hol:No lessons (Eid Al Fitr, TBC)", "", "", "", "hol"], ["2027-03-15", "", "", "Monopoly Section A practice", "Market structures 25-mark practice", "", "", "draft"], ["2027-03-22", "", "", "Buffer and catch-up", "Revision", "", "", "draft"], ["2027-03-29", "", "", "Revision", "Revision", "", "", "draft"]];
+function sowView(tgt){
+ const today=iso(new Date());let curI=-1;SOW.forEach((r,i)=>{if(r[0]<=today)curI=i;});
+ const ds=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});};
+ const row=(r,i)=>{const L=r[3],band=/^(hol|mock|exam):/.test(L)?L.split(':'):null,cls=(band?' r-'+band[0]:'')+(r[7]==='draft'?' r-draft':'');
+  return '<tr class="'+cls+(i===curI?' r-now':'')+'"'+(i===curI?' id="sownow"':'')+'><th scope="row">'+ds(r[0])+'</th><td class="c">'+esc(r[1])+'</td><td class="c">'+esc(r[2])+'</td>'+
+  (band?'<td colspan="2" class="band">'+esc(band.slice(1).join(':'))+'</td>':'<td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td>')+'<td class="nt">'+esc(r[6])+'</td></tr>';};
+ (tgt||main).innerHTML='<p class="lead">Year 13 Edexcel A Level Economics long-term plan, 2026–27 (Theme 3). Weeks after the January mocks are a draft and may change. Swipe sideways on a phone to see every column.</p>'+
+ '<div class="go" style="margin-bottom:12px">'+(curI>=0?'<button class="btn o" id="tonow">Jump to this week</button>':'')+'<span class="key" style="margin:0"><span class="chip t-lesson">Lessons</span><span class="chip t-hol" style="background:#e6c200;color:#1b2a33">Holiday</span><span class="chip" style="background:#4a78c8">Mocks and exams</span><span class="chip" style="background:transparent;color:var(--mute);border:1px dashed var(--line)">Draft</span></span></div>'+
+ '<div class="scroll sowwrap"><table class="sow"><thead><tr><th>Week starting</th><th>Term</th><th>RP / PTC</th><th>Lesson 3</th><th>Lesson 4</th><th>Homework</th></tr></thead><tbody>'+SOW.map(row).join('')+'</tbody></table></div>'+
+ '<h2 class="sub2">Key dates after the mocks</h2><ul class="dl"><li><span class="chip t-event">School event</span><div><b>Ramadan begins (expected)</b><small>Week of 8 February 2027: shorter lessons</small></div></li><li><span class="chip t-ass">RP</span><div><b>RP2 (C)</b><small>Week of 15 February 2027</small></div></li><li><span class="chip t-ass">PTC</span><div><b>Parent–teacher conferences</b><small>Week of 22 February 2027</small></div></li><li><span class="chip t-hol">Holiday</span><div><b>Eid Al Fitr (expected)</b><small>8 to 12 March 2027</small></div></li><li><span class="chip t-hol">Holiday</span><div><b>Spring holidays</b><small>5 to 9 April 2027</small></div></li><li><span class="chip t-hol">Holiday</span><div><b>Eid Al Adha</b><small>17 to 18 May 2027</small></div></li></ul>'+
+ '<h2 class="sub2">A Level exams</h2><div class="scroll"><table class="sow exams"><thead><tr><th>Code</th><th>Paper</th><th>Date</th><th>Session</th><th>Length</th></tr></thead><tbody><tr><td>9EC0 01</td><td>Paper 1: Markets and Business Behaviour</td><td>Monday 10 May 2027</td><td>Morning</td><td>2h</td></tr><tr><td>9EC0 02</td><td>Paper 2: The National and Global Economy</td><td>Monday 17 May 2027</td><td>Afternoon</td><td>2h</td></tr><tr><td>9EC0 03</td><td>Paper 3: Microeconomics and Macroeconomics</td><td>Monday 7 June 2027</td><td>Morning</td><td>2h</td></tr></tbody></table></div>';
+ const b=document.getElementById('tonow');if(b)b.onclick=()=>{const r=document.getElementById('sownow');r&&r.scrollIntoView({behavior:'smooth',block:'center'});};
+}
+
+let lastHash='';
+function route(){
+ const h=location.hash.slice(1);let o=null;window._prevHash=/^(view|practice)-/.test(lastHash)?null:(lastHash||null);lastHash=h;
+ if(!h.startsWith('practice-')){clearInterval(tId);tRun=false;}
+ if(h.startsWith('view-')&&viewer(h.slice(5)))return;
+ if(h==='mock'){location.replace('#ass-jan-mock');return;}
+ if(h.startsWith('ass-')){cur=T.find(t=>t.id==='assessments');drawTabs();if(assDetail(h.slice(4))!==false)return;}
+ if(h.startsWith('practice-')&&Q[h.slice(9)]){const k=h.slice(9);cur=T.find(t=>t.items.some(i=>i.id===Q[k].from))||cur;drawTabs();practice(k);return;}
+ if(!h||h==='home')cur=HOME;
+ for(const t of T){if(t.id===h)cur=t;const f=t.items.find(x=>x.id===h);if(f){cur=t;o=f;}}
+ drawTabs();o?detail(o):home();window.scrollTo(0,0);
+}
+main.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)location.hash=t.dataset.tab;});
+window.addEventListener('hashchange',route);
+startData();
+if(location.hash!=='#home'){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
+route();
+}
+
+</script>
+</body>
+</html>
