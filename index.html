@@ -417,7 +417,7 @@ function viewer(id){
  document.getElementById('vp').onclick=()=>go(vIdx-1);document.getElementById('vn').onclick=()=>go(vIdx+1);
  st.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(vIdx+1);}if(e.key==='ArrowLeft'){e.preventDefault();go(vIdx-1);}});
  document.getElementById('back').onclick=()=>{location.hash=window._prevHash||back||cur.id||'home';};
- fetch(pack).then(r=>{if(!r.ok)throw 0;return r.json();}).then(arr=>{if(vKey!==id)return;let ok=0;st.querySelectorAll('img').forEach((im,j)=>{const v=arr[pages[j].i];if(typeof v==='string'){im.src='data:image/jpeg;base64,'+v;ok++;}});const e=document.getElementById('vload');if(e)e.remove();window._vloaded=ok;}).catch(()=>{const e=document.getElementById('vload');if(e){e.className='err';e.textContent='These pages could not load. Check your connection and try again.';}window._vloaded=-1;});
+ fetch(pack,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json();}).then(arr=>{if(vKey!==id)return;let ok=0;st.querySelectorAll('img').forEach((im,j)=>{const v=arr[pages[j].i];if(typeof v==='string'){im.src='data:image/jpeg;base64,'+v;ok++;}});const e=document.getElementById('vload');if(e)e.remove();window._vloaded=ok;}).catch(()=>{const e=document.getElementById('vload');if(e){e.className='err';e.textContent='These pages could not load. Check your connection and try again.';}window._vloaded=-1;});
  upd();document.title=title+' · '+NAME;window.scrollTo(0,0);
  return true;
 }
