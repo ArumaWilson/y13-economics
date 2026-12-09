@@ -173,7 +173,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .back+.chip,.back+.src{margin-left:12px}
 .lv th{white-space:nowrap;width:9em}
 .sow tr.r-draft td{font-style:italic;color:var(--mute)}
-.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.qtr{cursor:pointer}.qtr:hover td,.qtr.on td{background:#eef3fb}.qtc{font-size:11px;color:#14284b}.qts td{background:#f7f9fd;padding:12px 14px}.qtl{margin:8px 0 6px 18px;padding:0}.qtl li{margin:6px 0;line-height:1.45}.qtt{margin:8px 0 0;font-size:14px;color:#444}.qtw{position:sticky;left:14px;width:calc(100vw - 70px);max-width:700px}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.sowhw{display:block;color:#1d2f57;font-weight:600;text-decoration:none}.sowhw small{font-weight:400;text-decoration:underline}.qtr{cursor:pointer}.qtr:hover td,.qtr.on td{background:#eef3fb}.qtc{font-size:11px;color:#14284b}.qts td{background:#f7f9fd;padding:12px 14px}.qtl{margin:8px 0 6px 18px;padding:0}.qtl li{margin:6px 0;line-height:1.45}.qtt{margin:8px 0 0;font-size:14px;color:#444}.qtw{position:sticky;left:14px;width:calc(100vw - 70px);max-width:700px}
 .lv{min-width:0!important}.lv th{white-space:normal;width:7.5em}
 .tiles.sp .tile b{font-size:17px}
 .spbig{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;color:var(--orange);line-height:1}
@@ -729,9 +729,10 @@ const SOW=[["2026-08-31", "T1", "", "September Assessment", "3.1.1 Sizes and typ
 function sowView(tgt){
  const today=iso(new Date());let curI=-1;SOW.forEach((r,i)=>{if(r[0]<=today)curI=i;});
  const ds=v=>{const d=new Date(v+'T12:00:00');return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'2-digit'});};
+ const sowHw=t=>{if(!t)return '';const m=t.match(/Homework (\d)/),k=m?+m[1]:(/Christmas/.test(t)?3:0),h=k&&HW.find(x=>x.l.startsWith('Homework '+k+':'));return h?'<a class="sowhw" href="#view-hw-'+h.p+'-'+h.pl+'">'+esc(t)+' <small>booklet pp. '+h.p+'–'+h.pl+' \u2192</small></a>':esc(t);};
  const row=(r,i)=>{const L=r[3],band=/^(hol|mock|exam):/.test(L)?L.split(':'):null,cls=(band?' r-'+band[0]:'')+(r[7]==='draft'?' r-draft':'');
   return '<tr class="'+cls+(i===curI?' r-now':'')+'"'+(i===curI?' id="sownow"':'')+'><th scope="row">'+ds(r[0])+'</th><td class="c">'+esc(r[1])+'</td><td class="c">'+esc(r[2])+'</td>'+
-  (band?'<td colspan="2" class="band">'+esc(band.slice(1).join(':'))+'</td>':'<td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td>')+'<td class="nt">'+esc(r[6])+'</td></tr>';};
+  (band?'<td colspan="2" class="band">'+esc(band.slice(1).join(':'))+'</td>':'<td>'+esc(r[3])+'</td><td>'+esc(r[4])+'</td>')+'<td class="nt">'+sowHw(r[6])+'</td></tr>';};
  (tgt||main).innerHTML='<p class="lead">Year 13 Edexcel A Level Economics long-term plan, 2026–27 (Theme 3). Weeks after the January mocks are a draft and may change. Swipe sideways on a phone to see every column.</p>'+
  '<div class="go" style="margin-bottom:12px">'+(curI>=0?'<button class="btn o" id="tonow">Jump to this week</button>':'')+'<span class="key" style="margin:0"><span class="chip t-lesson">Lessons</span><span class="chip t-hol" style="background:#e6c200;color:#1b2a33">Holiday</span><span class="chip" style="background:#4a78c8">Mocks and exams</span><span class="chip" style="background:transparent;color:var(--mute);border:1px dashed var(--line)">Draft</span></span></div>'+
  '<div class="scroll sowwrap"><table class="sow"><thead><tr><th>Week starting</th><th>Term</th><th>RP / PTC</th><th>Lesson 3</th><th>Lesson 4</th><th>Homework</th></tr></thead><tbody>'+SOW.map(row).join('')+'</tbody></table></div>'+
