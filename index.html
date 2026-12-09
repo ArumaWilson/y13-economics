@@ -368,7 +368,7 @@ function drawTabs(){tabs.innerHTML=cur===HOME?'':'<button class="tab" data-tab="
 tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)location.hash=b.dataset.tab||'home';});
 const NAME='Y13 Economics';
 function home(){
- if(cur===HOME){main.innerHTML='<h1>Year 13 Economics</h1><p class="lead">Edexcel A Level Economics A (9EC0), Theme 3: Business behaviour and the labour market. Choose a section.</p><div class="tiles">'+T.map(t=>'<button class="tile" data-tab="'+t.id+'">'+svg(t.k)+'<b>'+esc(t.tab)+'</b><span>'+esc(t.sp||'')+'</span></button>').join('')+'</div>';document.title='Year 13 Economics · Ms Wilson';return;}
+ if(cur===HOME){main.innerHTML='<h1>Year 13 Economics</h1><p class="lead">Edexcel A Level Economics A (9EC0), Theme 3: Business behaviour and the labour market. Choose a section.</p><div class="tiles">'+T.map(t=>'<button class="tile" data-tab="'+t.id+'">'+svg(t.k)+'<b>'+esc(t.tab)+'</b><span>'+esc(t.sp||'')+'</span></button>').join('')+'</div><p class="read" style="text-align:center;font-size:13px;margin-top:24px">App updated 9 Dec 2026, 17:00</p>';document.title='Year 13 Economics · Ms Wilson';return;}
  if(cur.kind==='cal')return calView();if(cur.kind==='ass')return assView();if(cur.kind==='spec')return specView();if(cur.kind==='exstr')return examView();
  main.innerHTML='<h1>'+esc(cur.h)+'</h1><p class="lead">'+esc(cur.lead)+'</p><div class="tiles sp">'+
  cur.items.map(o=>{const c=n(o);return '<button class="tile" data-tab="'+o.id+'">'+(o.book?svg('book'):o.rev?svg('pt'):'<span class="spbig">'+esc(o.sp)+'</span>')+'<b>'+esc(o.t)+'</b><span class="count'+(c?'':' none')+'">'+(c?c+' resource'+(c>1?'s':''):'Nothing added yet')+'</span></button>';}).join('')+'</div>';
