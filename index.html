@@ -173,7 +173,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .back+.chip,.back+.src{margin-left:12px}
 .lv th{white-space:nowrap;width:9em}
 .sow tr.r-draft td{font-style:italic;color:var(--mute)}
-.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}.qtr{cursor:pointer}.qtr:hover td,.qtr.on td{background:#eef3fb}.qtc{font-size:11px;color:#14284b}.qts td{background:#f7f9fd;padding:12px 14px}.qtl{margin:8px 0 6px 18px;padding:0}.qtl li{margin:6px 0;line-height:1.45}.qtt{margin:8px 0 0;font-size:14px;color:#444}.qtw{position:sticky;left:14px;width:calc(100vw - 70px);max-width:700px}
 .lv{min-width:0!important}.lv th{white-space:normal;width:7.5em}
 .tiles.sp .tile b{font-size:17px}
 .spbig{font-family:"Source Serif 4",Georgia,serif;font-size:30px;font-weight:700;color:var(--orange);line-height:1}
@@ -511,6 +511,39 @@ const QT=[
 ['12','Discuss','K 2 · Ap 2 · An 4 · Ev 4','Two KAA points with detailed analysis and evaluation. Diagrams help the analysis.'],
 ['15','Discuss','K 3 · Ap 3 · An 3 · Ev 6','Two KAA paragraphs and two detailed evaluation points. Depth of analysis and evaluation matters more than covering lots of points.'],
 ['25','Evaluate','KAA 16 · Ev 9 (levels)','Choose the question you can answer best. Use definitions, your own examples, diagrams and a clear judgement for top marks. On Paper 3, bring in both micro and macro.']];
+const QS={
+'5':{tip:'No evaluation. About 5 to 6 minutes.',p:[
+ ['Define','Define the key term or identify the factor the question asks about.'],
+ ['Apply','Use a figure or fact from the extract.'],
+ ['Analyse','One chain of reasoning: point → because → so. Use “because” and “therefore”.'],
+ ['Diagram (if it helps)','Draw it, label the axes and every line, and explain what it shows.']]},
+'8':{tip:'Two factors, each with evaluation. Without evaluation the most you can get is 6 out of 8. Spend no more than about 8 minutes.',p:[
+ ['Paragraph 1: factor 1','Define it (K), use data from the extract (Ap), chain of analysis (An), a diagram if possible.'],
+ ['Evaluate factor 1','One short evaluation point: it depends on…, short run v long run, or how reliable the data is.'],
+ ['Paragraph 2: factor 2','A second factor or reason, with a definition, data and a chain of analysis.'],
+ ['Evaluate factor 2','A second evaluation point, or develop one evaluation point more fully.']]},
+'10':{tip:'6 marks KAA, 4 marks evaluation. One well-developed argument can reach full marks. The first question marked in levels.',p:[
+ ['Paragraph 1: KAA','Define, apply the extract and develop a full chain of analysis. Add a diagram if it helps.'],
+ ['Paragraph 2: KAA (optional)','A second point, or more depth on the first. Depth beats breadth.'],
+ ['Evaluation 1','A well-developed evaluation point. Use the data to evaluate: how big? how reliable? it depends on…'],
+ ['Evaluation 2','A second well-developed evaluation point (short run v long run, other factors, the other side).']]},
+'12':{tip:'K 2 · Ap 2 · An 4 · Ev 4. Depth of analysis and evaluation. You don’t need a conclusion.',p:[
+ ['Paragraph 1: KAA','Define, apply the extract and write a detailed chain of analysis. Diagrams help.'],
+ ['Paragraph 2: KAA','A second point with detailed analysis and figures from the extract.'],
+ ['Evaluation 1','A developed evaluation point linked to the context.'],
+ ['Evaluation 2','A second developed evaluation point: different viewpoint, or critical of the evidence.']]},
+'15':{tip:'9 marks KAA, 6 marks evaluation. Depth beats breadth. Every paragraph: point, because (use a figure), so (consequence). Do not just describe.',p:[
+ ['Set the scene','Define the key term and use the data (e.g. market shares, number of firms, barriers).'],
+ ['Paragraph 1: KAA','Point, because (use a figure), so (consequence). Diagram if relevant.'],
+ ['Paragraph 2: KAA','A second point with the same depth and two figures from the data.'],
+ ['Evaluation 1','A detailed evaluation point: short run v long run, it depends on…'],
+ ['Evaluation 2','A second detailed evaluation point, then a short judgement.']]},
+'25':{tip:'16 marks KAA, 9 marks evaluation. About 35 minutes. Two or three well-developed points and a supported judgement, not a summary. On Paper 3, include at least one micro and one macro point.',p:[
+ ['Introduction (about 3 lines)','Define the key terms. Name your industry or real example.'],
+ ['2 paragraphs: for','Each one a perfect paragraph: a clear point in the first sentence, application early (name the industry), theory and economic language, a chain of reasoning, then link back to the question.'],
+ ['1 paragraph: diagram','A fully labelled diagram, explained in the text.'],
+ ['2 paragraphs: evaluation','The other side, and what it depends on (size of firm, industry, time period, data).'],
+ ['Judgement','Final decision: to what extent? Because… It depends on…']]}};
 const LVL={
 '10':{k:[['0','A completely inaccurate response.'],['Level 1 · 1–2','Isolated or imprecise knowledge; generic or irrelevant examples; descriptive, with no link between causes and consequences.'],['Level 2 · 3–4','Elements of knowledge; ideas applied in context but not to the broad elements of the question; narrow or lacking balance.'],['Level 3 · 5–6','Accurate knowledge; linked to the context with relevant, fully integrated examples; ideas applied to the broad elements of the question.']],
  e:[['0','No evaluative comments.'],['Level 1 · 1–2','Generic evaluative comments with no supporting evidence or context; no logical chain of reasoning.'],['Level 2 · 3–4','Evaluation supported by relevant reasoning and the context; recognises different viewpoints and/or is critical of the evidence.']]},
@@ -518,7 +551,7 @@ const LVL={
  e:[['0','No evaluative comments.'],['Level 1 · 1–2','Generic evaluative comments with no supporting evidence or context; no logical chain of reasoning.'],['Level 2 · 3–4','Evaluation supported by relevant reasoning and the context; recognises different viewpoints and/or is critical of the evidence.']]},
 '15':{k:[['0','A completely inaccurate response.'],['Level 1 · 1–3','Isolated or imprecise knowledge; generic or irrelevant examples; descriptive, with no link between causes and consequences.'],['Level 2 · 4–6','Elements of knowledge; ideas applied in context but not to the broad elements of the question; chains of reasoning developed but may lack balance.'],['Level 3 · 7–9','Accurate knowledge; relevant, fully integrated examples; ideas carefully selected and applied; logical and coherent chains of reasoning.']],
  e:[['0','No evaluative comments.'],['Level 1 · 1–2','Generic evaluative comments with no supporting evidence or context; no logical chain of reasoning.'],['Level 2 · 3–4','Evaluation of alternatives that is unbalanced; some supporting evidence or context and a partly developed chain of reasoning.'],['Level 3 · 5–6','Evaluation supported by a relevant chain of reasoning and the context; recognises different viewpoints and/or is critical of the evidence.']]}};
-let lvlSel='10';
+let lvlSel='10',qtSel=null;
 function examView(){
  const tbl=(rows)=>'<div class="scroll"><table class="sow exams lv"><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>').join('')+'</tbody></table></div>';
  main.innerHTML='<h1>Exam structure</h1><p class="lead">Edexcel A Level Economics A (9EC0): three papers, each 2 hours and 100 marks.</p>'+
@@ -531,7 +564,7 @@ function examView(){
  '<li><span class="chip t-lesson">Section B</span><div><b>50 marks · about 60 minutes</b><small>Data response questions (5, 8, 10, 12 and 15 marks) marked on Knowledge, Application, Analysis and Evaluation. Spend 5 to 10 minutes reading the extracts first: most of your application comes from them. The extracts now come in a separate source booklet, so you can keep them open beside your answer.</small></div></li>'+
  '<li><span class="chip t-lesson">Section C</span><div><b>25 marks · about 30 to 35 minutes</b><small>Choose one of two essays and pick the one you can answer best.</small></div></li></ul>'+
  '<h2 class="sub2">Paper 3</h2><ul class="dl"><li><span class="chip t-lesson">A and B</span><div><b>Two data response sections · about 1 hour each</b><small>Each has a 5, an 8 and a 12-mark question, answered as on Papers 1 and 2, then a choice of two 25-mark synoptic essays (spend about 35 minutes on it). No multiple choice. The essay must bring in both micro (prices, costs, profits, market structure, market failure) and macro (growth, unemployment, inflation, the balance of payments, government policy).</small></div></li></ul>'+
- '<h2 class="sub2">Question types</h2><div class="scroll"><table class="sow exams"><thead><tr><th>Marks</th><th>Command word</th><th>Skills</th><th>How to answer</th></tr></thead><tbody>'+QT.map(q=>'<tr><td class="c"><b>'+q[0]+'</b></td><td>'+esc(q[1])+'</td><td>'+esc(q[2])+'</td><td>'+esc(q[3])+'</td></tr>').join('')+'</tbody></table></div>'+
+ '<h2 class="sub2">Question types</h2><p class="read">Tap a question type to see how to structure your answer.</p><div class="scroll"><table class="sow exams"><thead><tr><th>Marks</th><th>Command word</th><th>Skills</th><th>How to answer</th></tr></thead><tbody>'+QT.map(q=>{const o=qtSel===q[0];return '<tr class="qtr'+(o?' on':'')+'" data-qt="'+q[0]+'" tabindex="0" role="button" aria-expanded="'+o+'"><td class="c"><b>'+q[0]+'</b><br><span class="qtc">'+(o?'▲':'▼')+'</span></td><td>'+esc(q[1])+'</td><td>'+esc(q[2])+'</td><td>'+esc(q[3])+'</td></tr>'+(o?'<tr class="qts"><td colspan="4"><div class="qtw"><b>Structure for '+(q[0]==='8'?'an':'a')+' '+q[0]+'-mark answer</b><ol class="qtl">'+QS[q[0]].p.map(x=>'<li><b>'+esc(x[0])+'</b> '+esc(x[1])+'</li>').join('')+'</ol><p class="qtt">'+esc(QS[q[0]].tip)+'</p></div></td></tr>':'');}).join('')+'</tbody></table></div>'+
  '<h2 class="sub2">Levels: how 10, 12 and 15-mark questions are marked</h2><div class="seg" role="tablist">'+['10','12','15'].map(k=>'<button data-lv="'+k+'" aria-selected="'+(lvlSel===k)+'">'+k+' marks</button>').join('')+'</div>'+
  '<h3 class="qg">Knowledge, application and analysis</h3>'+tbl(LVL[lvlSel].k)+'<h3 class="qg">Evaluation</h3>'+tbl(LVL[lvlSel].e)+
  '<p class="read">Examiners use “best fit” to choose the level, then the mark within it: a fully met level gets the top mark, a barely met one the bottom. Where a question asks you to use the data, you must refer to, interpret or analyse it.</p>'+
@@ -548,7 +581,9 @@ function examView(){
  '<h2 class="sub2">Full guides</h2><div class="cols"><a class="res big" href="#view-tech"><b>Exam technique: A Level papers</b><small>Physics & Maths Tutor guide to every question type · 8 pages</small></a><a class="res big" href="#view-lvl"><b>Levels-based marking guidance</b><small>Pearson’s official levels for 10, 12 and 15-mark questions · 8 pages</small></a><a class="res big" href="https://qualifications.pearson.com/en/about-us/qualification-brands/edexcel.updates.html?article=%2Fcontent%2Fdemo%2Fen%2Fnews-policy%2Fsubject-updates%2Feconomics%2Fgce-economics-a-assessment-support" target="_blank" rel="noopener"><b>Pearson assessment support ↗</b><small>Examiner advice, source booklets and grade boundaries · opens on Pearson’s website</small></a></div>';
  document.title='Exam structure · '+NAME;
 }
-main.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;lvlSel=b.dataset.lv;const y=window.scrollY;examView();window.scrollTo(0,y);});
+const qtTog=e=>{const r=e.target.closest('[data-qt]');if(!r)return false;qtSel=qtSel===r.dataset.qt?null:r.dataset.qt;const y=window.scrollY;examView();window.scrollTo(0,y);return true;};
+main.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-qt]')){e.preventDefault();qtTog(e);}});
+main.addEventListener('click',e=>{if(qtTog(e))return;const b=e.target.closest('[data-lv]');if(!b)return;lvlSel=b.dataset.lv;const y=window.scrollY;examView();window.scrollTo(0,y);});
 
 /* ---------- January mock: topic list (Paper 1) + feedforward ---------- */
 const TL1=[['1.1.1','Economics as a social science','Thinking like an economist, use of models, ceteris paribus, why controlled experiments are hard'],['1.1.2','Positive and normative statements','Telling them apart; the role of value judgements'],['1.1.3','The economic problem','Scarcity, opportunity cost, factors of production, renewable and non-renewable resources'],['1.1.4','Production possibility frontiers','Opportunity cost, efficient and inefficient points, movements v shifts, growth, capital v consumer goods'],['1.1.5','Specialisation and the division of labour','Adam Smith, advantages and disadvantages, functions of money'],['1.1.6','Free market, mixed and command economies','Advantages and disadvantages; views of Smith, Hayek and Marx; the role of the state'],['1.2.1','Rational decision making','Consumers maximise utility, firms maximise profit'],['1.2.2','Demand','Movements v shifts, causes of shifts, diminishing marginal utility'],['1.2.3','Price, income and cross elasticities of demand','PED, YED and XED formulae and values, determinants, PED and total revenue, use to firms and government'],['1.2.4','Supply','Movements v shifts, causes of shifts'],['1.2.5','Elasticity of supply','PES formula and values, determinants, short run v long run'],['1.2.6','Price determination','Equilibrium, excess demand and supply, joint, composite and derived demand, joint supply'],['1.2.7','Price mechanism','Rationing, incentive and signalling functions'],['1.2.8','Consumer and producer surplus','Diagrams and the effect of price changes on each'],['1.2.9','Indirect taxes and subsidies','Specific v ad valorem taxes, incidence on consumers and producers, tax revenue, cost of a subsidy'],['1.2.10','Alternative views of consumer behaviour','Why consumers may not act rationally: influence of others, habit, weakness at computation'],['1.3.1','Types of market failure','Externalities, under-provision of public goods, information gaps'],['1.3.2','Externalities','Private, external and social costs and benefits; positive and negative externality diagrams; welfare loss'],['1.3.3','Public goods','Non-rivalry, non-excludability, free-rider problem, quasi-public goods'],['1.3.4','Information gaps','Symmetric and asymmetric information and how they cause misallocation'],['1.4.1','Government intervention','Indirect taxes, subsidies, maximum and minimum prices, pollution permits, state provision, information, regulation; pros and cons of each'],['1.4.2','Government failure','Distorted price signals, unintended consequences, administrative costs, information gaps']];
