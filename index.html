@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Year 13 Economics · Ms Wilson</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1d2f57"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Y13 Econ"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Year 13 Economics · Ms Wilson</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@700&display=swap">
 <style>
@@ -196,11 +196,83 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .model{line-height:1.6}
 .res.off{background:transparent;border:2px dashed var(--line);cursor:default}.res.off b{color:var(--mute)}
 .dl li>.btn{flex:none;align-self:center}
+
+/* shared hub kit */
+.back{all:unset;cursor:pointer;color:var(--teal);font-weight:700;display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}.box{border:2px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}.box h2{margin:0 0 12px;font-size:20px;color:var(--teal);display:flex;align-items:center;gap:10px;flex-wrap:wrap}.box h2 i{font-style:normal;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--card);color:var(--teal)}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.lk .btn{text-decoration:none}.qg{margin:16px 0 8px;font-size:17px;color:var(--teal)}.res{display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:10px}.res b{display:block;color:var(--teal)}.res small{color:var(--mute);font-size:14px}.nav:empty{min-height:0;margin:0}.wkhw .ln{display:block}.dl li .rag{margin-top:6px}.res ul li .rag{margin:4px 0 2px}
+.ttlw{width:100%}
+.brand .eyebrow{color:#ffd96b;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:2px 0 4px}
+.brand .ttl{font-family:"Source Serif 4",Georgia,serif;color:#fff;font-size:clamp(28px,6vw,38px);font-weight:700;line-height:1.05;margin:0}
+.brand .who{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;color:#dbe4f3;font-size:15px;font-weight:600}
+.brand .who .dot{width:8px;height:8px;border-radius:50%;background:#ffd96b;display:inline-block}
+.cd.now{outline:2px solid var(--orange)}
+.now{margin:0 0 18px}
+.wkc h2 i{font-size:13px}
+.wk{list-style:none;margin:0;padding:0}
+.wk li{padding:10px 0;border-bottom:1px solid #eef0f5}
+.wk li b{display:block;margin:2px 0 6px}
+.ln{font-size:12px;font-weight:700;color:#8a5a00;text-transform:uppercase;letter-spacing:.04em}
+.wkhw{padding-top:10px}
+.wkmsg{font-size:16px;margin:4px 0}
+.wkoff{background:#fff8d6;color:#8a5a00;font-weight:700;font-size:13px;padding:6px 10px;border-radius:8px;margin:0 0 6px}
+#missd{font:inherit;padding:8px 10px;border:1px solid #c9cfdb;border-radius:8px;margin-bottom:8px}
+#nowline{display:inline-block;margin-top:10px;white-space:normal!important;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-size:13px;padding:5px 10px;border-radius:14px;max-width:100%}
+#nowline b{color:#ffd96b}
+#nowline span{opacity:.85;margin-left:4px;text-decoration:underline}
+.srch{margin:0 0 16px}
+#srch{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:11px 14px;border:1px solid #c9cfdb;border-radius:10px}
+#sres .res{margin-top:6px}
+#nowline em{font-style:normal;font-weight:800;color:#ff8f8f}
+.ragli{display:flex;flex-direction:row-reverse;align-items:center;gap:8px}
+.ragli>a,.ragli>.nl{flex:1}
+.rag{display:flex;gap:3px;flex-shrink:0}
+.rag button{font:inherit;font-size:11px;border:1px solid #d5dae4;background:#fff;color:#667;border-radius:6px;padding:3px 6px;cursor:pointer}
+.rag .rgr.on,.ragsum .rgr{background:#fde2e1;color:#b42318;border-color:#f5b5b0}
+.rag .rga.on,.ragsum .rga{background:#fff3d1;color:#8a5a00;border-color:#f0d58a}
+.rag .rgg.on,.ragsum .rgg{background:#dcf5e3;color:#16683a;border-color:#a6dfb9}
+.ragsum span{display:inline-block;font-size:13px;padding:3px 8px;border-radius:999px;margin:0 4px 4px 0;border:1px solid #e1e5ec}
+.ragsum .rgn{color:#667}
+.rnd{display:flex;gap:8px;flex-wrap:wrap}
+.rnd select{font:inherit;padding:8px;border:1px solid #c9cfdb;border-radius:8px}
+.savednote{background:#eef4ff;color:#1d2f57;padding:8px 12px;border-radius:8px;font-size:14px}
+.darkb{margin-left:8px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:999px;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1}
+html.dark{filter:invert(1) hue-rotate(180deg);background:#fff}
+html.dark img,html.dark canvas,html.dark .pg,html.dark header.top{filter:invert(1) hue-rotate(180deg)}
+html.dark header.top img{filter:none}
+.bankrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.bank{display:block;background:#e9f1f2;border-radius:14px;padding:14px;text-decoration:none;color:inherit}
+.bank b{display:block;font-size:16px}
+.bank small{color:#556}
+.kwbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;align-items:center}
+.kwbar input[type=search]{flex:1;min-width:160px;font:inherit;padding:9px 12px;border:1px solid #c9cfdb;border-radius:8px}
+.kwbar select{font:inherit;padding:8px;border:1px solid #c9cfdb;border-radius:8px}
+.kwt{font-weight:700;white-space:nowrap}
+.kwg dl{margin:0}
+.kwi{padding:8px 0;border-bottom:1px solid #eef0f5;cursor:pointer}
+.kwi dt{font-weight:700}
+.kwi dd{margin:2px 0 0;color:#334}
+.kwpg{font-size:13px;font-weight:400;margin-left:6px}
+#kwl.test .kwi dd{display:none}
+#kwl.test .kwi.show dd{display:block}
+#kwl.test .kwi dt:after{content:' \2014 tap to check';font-weight:400;color:#99a;font-size:13px}
+#kwl.test .kwi.show dt:after{content:''}
+.dgc img{width:100%;height:auto;border-radius:8px;border:1px solid #eef0f5;background:#fff}
+.dgm{font-size:14px}
+.vpr{text-align:center;margin:8px 0 0}
+.hubsmode #nowline,.hubsmode #tabs{display:none}
+.hubsmode .who .dot{display:none}
+.hubsmode .who{font-size:0}
+.hubsmode .who #dark{font-size:16px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+a.tile{text-decoration:none;color:var(--ink)}
+.tile.alt{background:var(--card)}
+@media print{header,.top,#tabs,#nav,.nav,.back,.vbar,.vpr,.lead,#vload,footer{display:none!important}.strip{display:block!important;overflow:visible!important}.strip .pg{width:100%!important;page-break-after:always;margin:0}.strip .pg img,.strip canvas{width:100%;height:auto}html.dark{filter:none}}
+@media(max-width:600px){.wrap{padding:18px 14px}.tiles{gap:10px}.tile{aspect-ratio:auto;min-height:118px;padding:14px 10px;gap:6px;border-radius:14px}.tile svg{width:40px;height:40px}.tile b{font-size:15px}.tile span{font-size:12px}.lead{margin:0 0 14px}.srch{margin:0 0 12px}main>h1:first-child{font-size:30px;margin-bottom:4px}}
+header.top{padding-top:env(safe-area-inset-top)}
 </style>
 </head>
 <body>
 <header class="top">
-<div class="brand"><p class="sub" style="font-size:22px;font-weight:700;margin:4px 0 0">Year 13 Economics · Ms Wilson</p></div>
+<div class="brand"><div class="ttlw"><p class="eyebrow">Year 13 · Edexcel A Level 9EC0</p><p class="ttl">A Level Economics</p><p class="who"><span class="dot"></span>Ms Wilson <button id="dark" class="darkb" aria-label="Dark mode">🌙</button></p></div><a id="nowline" href="#now"></a></div>
 <nav class="tabs" id="tabs"></nav>
 </header>
 <main class="wrap" id="main"></main>
@@ -745,6 +817,7 @@ let lastHash='';
 function route(){
  const h=location.hash.slice(1);let o=null;window._prevHash=/^(view|practice)-/.test(lastHash)?null:(lastHash||null);lastHash=h;
  if(!h.startsWith('practice-')){clearInterval(tId);tRun=false;}
+ if(KR(h))return;
  if(h.startsWith('view-')&&viewer(h.slice(5)))return;
  if(h==='mock'){location.replace('#ass-jan-mock');return;}
  if(h.startsWith('ass-')){cur=T.find(t=>t.id==='assessments');drawTabs();if(assDetail(h.slice(4))!==false)return;}
@@ -754,6 +827,179 @@ function route(){
  drawTabs();o?detail(o):home();window.scrollTo(0,0);
 }
 main.addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)location.hash=t.dataset.tab;});
+/* Year 13 key word bank: definitions taken from Ms Wilson's 3.2 to 3.4 slides and booklets */
+const KW13=[
+['3.2.1 Business objectives','Business objectives','The aims a firm pursues: profit maximisation, revenue maximisation, sales maximisation and satisficing.','#s321'],
+['3.2.1 Business objectives','Profit maximisation','Producing the output where MC = MR, so no change in output can raise profit.','#s321'],
+['3.2.1 Business objectives','Revenue maximisation','Producing the output where MR = 0, so total revenue is at its highest.','#s321'],
+['3.2.1 Business objectives','Sales maximisation','Selling the highest output possible without making a loss: where AR = AC, so only normal profit is made.','#s321'],
+['3.2.1 Business objectives','Satisficing','Making enough profit to keep shareholders happy, but not maximising it.','#s321'],
+['3.2.1 Business objectives','Principal-agent problem','The aims of the owners (principals) and the managers (agents) differ, so managers may pursue their own aims.','#s321'],
+['3.3.1 Revenue','Total revenue','The total income from sales: price × quantity sold.','#s331'],
+['3.3.1 Revenue','Average revenue','Total revenue divided by quantity, which equals the price. The AR curve is the firm’s demand curve.','#s331'],
+['3.3.1 Revenue','Marginal revenue','The extra revenue from selling one more unit.','#s331'],
+['3.3.1 Revenue','Price elasticity of demand (PED)','The responsiveness of quantity demanded to a change in price: %ΔQd ÷ %ΔP.','#s331'],
+['3.3.2 Costs','Profit','Total revenue minus total costs (TR − TC).','#s332'],
+['3.3.2 Costs','Fixed costs','Costs that do not change with output in the short run and are paid even if output is zero, such as rent, insurance and loan interest.','#s332'],
+['3.3.2 Costs','Marginal cost','The extra cost of producing one more unit.','#s332'],
+['3.3.2 Costs','Average cost','Total cost divided by output (AC = AFC + AVC).','#s332'],
+['3.3.2 Costs','Short run','The period when at least one factor of production is fixed.','#s332'],
+['3.3.2 Costs','Long run','The period when all factors of production can be varied, so a firm can change its scale.','#s332'],
+['3.3.2 Costs','Diminishing returns','When more of a variable factor is added to a fixed factor, the extra output from each additional unit eventually falls.','#s332'],
+['3.3.2 Costs','Economic cost','The cost of the factors of production plus the opportunity cost. Accountants count only the cost of the factors.','#s332'],
+['3.3.3 Economies of scale','Economies of scale','Long-run average costs fall as output rises.','#s333'],
+['3.3.3 Economies of scale','Diseconomies of scale','Long-run average costs rise as output increases beyond the minimum efficient scale.','#s333'],
+['3.3.3 Economies of scale','Constant returns to scale','Long-run average cost does not change as output rises.','#s333'],
+['3.3.3 Economies of scale','Minimum efficient scale (MES)','The lowest output at which the lowest possible long-run average cost is first reached.','#s333'],
+['3.3.3 Economies of scale','External economies of scale','Cost savings from the growth of the whole industry. They shift the whole LRAC curve down.','#s333'],
+['3.3.4 Normal and supernormal profit','Normal profit','The minimum reward needed to keep the firm in the market, where TR = TC (AR = AC).','#s334'],
+['3.3.4 Normal and supernormal profit','Supernormal profit','Any profit above normal profit, where TR > TC (AR > AC).','#s334'],
+['3.3.4 Normal and supernormal profit','Loss','Total cost is greater than total revenue, so price is below average cost.','#s334'],
+['3.3.4 Normal and supernormal profit','Shut-down point','In the short run a firm carries on producing as long as price (AR) is above average variable cost.','#s334'],
+['3.4.1 Efficiency','Allocative efficiency','The right goods are made in the right amounts, where price = marginal cost (P = MC).','#s341'],
+['3.4.1 Efficiency','Productive efficiency','Producing at the lowest point of the average cost curve.','#s341'],
+['3.4.1 Efficiency','Dynamic efficiency','Efficiency over time, through investment, innovation and new technology.','#s341'],
+['3.4.1 Efficiency','X-inefficiency','Organisational slack and wasted resources that raise costs, often because there is little competition.','#s341'],
+['3.4.1 Efficiency','Consumer surplus','The difference between what consumers are willing to pay and the price they actually pay.','#s341'],
+['3.4.1 Efficiency','Deadweight (welfare) loss','The consumer and producer surplus lost when output is below the competitive level.','#s341'],
+['3.4.2 Perfect competition','Perfect competition','Many buyers and sellers, identical products, perfect information and free entry and exit.','#s342'],
+['3.4.2 Perfect competition','Price taker','A firm too small to change the market price: if it charges more than the market price it sells nothing.','#s342'],
+['3.4.3 Monopolistic competition','Monopolistic competition','Many firms, differentiated products and low barriers to entry, so each firm has some price-setting power.','#s343'],
+['3.4.3 Monopolistic competition','Non-price competition','Competing through branding, advertising and quality rather than price.','#s343'],
+['3.4.4 Oligopoly','Oligopoly','A few large firms dominate the market.','#s344'],
+['3.4.4 Oligopoly','Concentration ratio','The percentage of the market held by the largest firms, for example the four-firm ratio (CR4).','#s344'],
+['3.4.4 Oligopoly','Interdependence','Each firm’s decisions depend on what its rivals do, so firms watch each other’s prices.','#s344'],
+['3.4.4 Oligopoly','Cartel (overt collusion)','A formal agreement between firms to fix price or output to maximise joint profit. It is illegal.','#s344'],
+['3.4.4 Oligopoly','Tacit collusion','An unspoken understanding with no communication, such as price leadership.','#s344'],
+['3.4.4 Oligopoly','Price leadership','There is no agreement or communication, but rivals follow the price set by one firm.','#s344'],
+['3.4.4 Oligopoly','Kinked demand curve','Rivals follow a price cut but not a price rise, so demand is elastic above the price and inelastic below it, and prices are sticky.','#s344'],
+['3.4.4 Oligopoly','Dominant strategy','The best choice for a firm whatever its rival does.','#s344'],
+['3.4.4 Oligopoly','Nash equilibrium','The outcome where no firm can do better by changing its own choice, given what its rival does.','#s344'],
+['3.4.5 Monopoly','Pure monopoly','One firm is the only seller in the whole market.','#s345'],
+['3.4.5 Monopoly','Monopoly power','A firm with 25% or more of a market can be investigated by the Competition and Markets Authority (CMA).','#s345'],
+['3.4.5 Monopoly','Barriers to entry','Anything that stops new firms entering a market, such as economies of scale, patents and control of supply. Higher barriers mean profit lasts longer.','#s345'],
+['3.4.5 Monopoly','Natural monopoly','An industry where one firm can supply the whole market at a lower average cost than two or more firms could, such as Network Rail’s track.','#s345'],
+['3.4.5 Monopoly','Limit pricing','Setting a price low enough to stop new firms entering: a short-run departure from profit maximisation to protect long-run profit.','#s345'],
+['3.4.5 Monopoly','Regulatory capture','The regulator favours the firm it is supposed to oversee.','#s345'],
+['3.4.6 Monopsony','Monopsony','A single dominant buyer in a market.','#s346'],
+['3.4.7 Contestability','Contestable market','A market with low barriers to entry and exit and low sunk costs, so the threat of entry keeps prices down.','#s347'],
+['3.4.7 Contestability','Sunk costs','Costs that cannot be recovered when a firm leaves the market, such as advertising or specialised equipment.','#s347']
+];
+
+/* Year 13 diagram bank: slides from Ms Wilson's lessons */
+const DG13=[["Cost curves: AC, AVC and MC", "dgm/costs-12.jpg", "Costs (y) and output (x)", "MC cuts AVC and AC at their lowest points; the gap between AC and AVC is AFC.", "#view-costs-12-12", "3.3.2"], ["Long-run average cost: economies and diseconomies of scale", "dgm/eos-8.jpg", "Long-run average cost (y) and output (x)", "Economies of scale, the minimum efficient scale, constant returns and diseconomies of scale.", "#view-eos-8-8", "3.3.3"], ["External economies shift the LRAC", "dgm/eos-18.jpg", "Long-run average cost (y) and output (x)", "External economies shift the whole LRAC down; external diseconomies shift it up.", "#view-eos-18-18", "3.3.3"], ["Price taker: AR = MR", "dgm/rev-21.jpg", "Price and revenue (y) and output (x)", "A horizontal AR = MR = D line, and a straight-line TR from the origin.", "#view-rev-21-21", "3.3.1"], ["Price maker: AR, MR and TR", "dgm/rev-13.jpg", "Price and revenue (y) and output (x)", "MR is twice as steep as AR; TR peaks where MR = 0.", "#view-rev-13-13", "3.3.1"], ["All three objectives on one diagram", "dgm/obj2-11.jpg", "Costs and revenue (y) and output (x)", "Profit maximisation (MC = MR), revenue maximisation (MR = 0) and sales maximisation (AR = AC).", "#view-obj2-11-11", "3.2.1"], ["Supernormal profit: price maker", "dgm/profit-11.jpg", "Costs and revenue (y) and output (x)", "Profit-maximising output where MC = MR, price read from AR, profit rectangle where AR > AC.", "#view-profit-11-11", "3.3.4"], ["Price taker: supernormal profit, normal profit and a loss", "dgm/profit-14.jpg", "Costs and revenue (y) and output (x)", "Comparing where AR = MR sits against AC at the profit-maximising output.", "#view-profit-14-14", "3.3.4"], ["Shut-down points", "dgm/profit-19.jpg", "Costs and revenue (y) and output (x)", "A firm keeps producing in the short run while price is above AVC; in the long run it needs price at least equal to AC.", "#view-profit-19-19", "3.3.4"], ["Allocative efficiency in a competitive market", "dgm/eff-7.jpg", "Price (y) and output (x)", "Equilibrium where demand (marginal benefit) meets supply (marginal cost): P = MC, with consumer and producer surplus shown.", "#view-eff-7-7", "3.4.1"], ["Productive efficiency", "dgm/eff-15.jpg", "Costs (y) and output (x)", "Producing at the lowest point of the AC curve, where MC cuts AC.", "#view-eff-15-15", "3.4.1"], ["Monopolistic competition: long-run equilibrium", "dgm/moncomp-10.jpg", "Costs and revenue (y) and output (x)", "AR is tangent to AC, so only normal profit is made, with excess capacity.", "#view-moncomp-10-10", "3.4.3"], ["The kinked demand curve", "dgm/olig3-6.jpg", "Price (y) and quantity (x)", "Demand is elastic above the kink and inelastic below it, with a gap in MR, so prices are sticky.", "#view-olig3-6-6", "3.4.4"], ["A cartel: the industry and one member", "dgm/olig2-31.jpg", "Costs and revenue (y) and output (x)", "The cartel sets output where industry MC = MR; each member produces its quota and earns supernormal profit.", "#view-olig2-31-31", "3.4.4"], ["Welfare loss in monopoly", "dgm/mono2-23.jpg", "Price and costs (y) and output (x)", "Compared with competition, a monopoly sets a higher price and lower output, causing a deadweight loss.", "#view-mono2-23-23", "3.4.5"], ["Natural monopoly", "dgm/natmono-6.jpg", "Costs and revenue (y) and output (x)", "LRAC is still falling where it meets demand, so one firm can supply the market most cheaply.", "#view-natmono-6-6", "3.4.5"], ["A price cap on a monopoly", "dgm/mono2-31.jpg", "Price and costs (y) and output (x)", "A regulator caps the price, which can raise output and reduce the welfare loss.", "#view-mono2-31-31", "3.4.5"]];
+
+/* ---------- Year 13 adapter for the shared hub kit ---------- */
+const K13ALL=()=>T.flatMap(t=>t.items).filter(o=>o.sp&&!o.book);
+const k13find=lab=>{const m=String(lab).match(/^(\d\.\d\.\d)/);const all=K13ALL();if(m)return all.find(o=>o.sp===m[1])||null;const l=String(lab).toLowerCase();return all.find(o=>l.includes(o.t.toLowerCase())||o.t.toLowerCase().includes(l))||null;};
+const k13hw=t=>{if(!t)return '';const m=String(t).match(/Homework (\d)/),k=m?+m[1]:(/Christmas/.test(t)?3:0),h=k&&HW.find(x=>x.l.startsWith('Homework '+k+':'));return h?'<a class="sowhw" href="#view-hw-'+h.p+'-'+h.pl+'">'+kesc(t)+' <small>booklet pp. '+h.p+'–'+h.pl+' →</small></a>':kesc(t);};
+let K13N=null;
+const KA={p:'y13',name:'Year 13 Economics',main:()=>main,searchEg:'monopoly, efficiency, profit',specHref:'#spec',tileAttr:'data-tab',revisionBefore:'[data-tab="spec"]',homeFoot:'p.read',viewerBar:'.vbar',
+ KW:(typeof KW13!=='undefined'?KW13:[]),DG:(typeof DG13!=='undefined'?DG13:[]),
+ exams:[['2027-05-10','Paper 1'],['2027-05-17','Paper 2'],['2027-06-07','Paper 3']],
+ weeks:()=>SOW.map(r=>{const L=String(r[3]||'');const band=/^(hol|mock|exam):/.test(L);
+  return {d:r[0],wk:r[1]&&r[1].length<4?r[1]:'',off:r[2]||'',msg:band?L:null,ls:band?[]:[['Lesson 3',r[3]],['Lesson 4',r[4]]],hw:k13hw(r[6])};}),
+ links:(lab,r,i)=>{const o=k13find(lab);if(!o)return '';
+  if(!K13N){K13N=new Map();const c={};SOW.forEach(x=>[3,4].forEach(j=>{const p=k13find(x[j]);if(p&&!/^(hol|mock|exam):/.test(String(x[3]||''))){c[p.id]=(c[p.id]||0)+1;K13N.set(x[0]+'|'+j,c[p.id]);}}));}
+  const n=K13N.get(r.d+'|'+(i+3))||1,dk=(o.s||[])[n-1]||(o.s||[])[0];
+  return (dk&&dk.deck?'<a class="btn o sm" href="#view-'+dk.deck+'">Slides</a>':'')+'<a class="btn ghost sm" href="#'+o.id+'">Open topic</a>';},
+ index:()=>K13ALL().map(o=>({h:'#'+o.id,t:o.sp+' '+o.t,s:'Topic',x:o.d}))
+  .concat(Object.keys(Q).map(k=>({h:'#practice-'+k,t:Q[k].t,s:Q[k].m+'-mark question',x:Q[k].q})))
+  .concat(Object.keys(D).map(k=>({h:'#view-'+k,t:D[k].t,s:'Slides',x:''})))
+  .concat(HW.map(h=>({h:'#view-hw-'+h.p+'-'+h.pl,t:h.l,s:'Homework',x:h.task}))),
+ qs:()=>Object.keys(Q).map(k=>{const o=K13ALL().find(o=>o.id===Q[k].from);return {h:'#practice-'+k,t:Q[k].t,m:Q[k].m,a:o?o.sp.slice(0,3):'',src:Q[k].srcl};}),
+ areas:T.filter(t=>/^u3/.test(t.id)).map(t=>[t.tab.slice(0,3),t.tab]),
+ allCodes:()=>K13ALL().map(o=>o.sp),
+ isHome:()=>cur===HOME&&(!location.hash||location.hash==='#home'),
+ isSpec:()=>location.hash==='#spec',
+ specMarks:m=>[...m.querySelectorAll('ul.dl li')].map(li=>{const a=li.querySelector('a[href^="#s"]'),c=li.querySelector('.chip');return a&&c?[li.querySelector('div')||li,c.textContent.trim()]:null;}).filter(Boolean),
+ qKey:()=>{const h=location.hash.slice(1);return h.startsWith('practice-')&&Q[h.slice(9)]?h.slice(9):null;},
+ qInfo:k=>({t:Q[k].t,m:Q[k].m}),
+ typeOn:t=>{const ta=document.getElementById('ta'),b=document.getElementById('tType');if(ta&&ta.hidden&&b)b.click();if(ta)ta.value=t;},
+ onKit:l=>{cur={tab:l,h:l,items:[]};drawTabs();}
+};
+
+/* ---------- shared hub kit (same features as the Year 11 hub) ---------- */
+const KLS={get(k,d){try{const v=localStorage.getItem(KA.p+'-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(KA.p+'-'+k,JSON.stringify(v))}catch(e){}}};
+const kesc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const kiso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const kfmt=v=>{const d=new Date(v+'T12:00:00');return d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];};
+const KM=()=>KA.main();
+/* this week */
+let _KW=null;const KWK=()=>_KW||(_KW=KA.weeks());
+function kRowFor(dt){let r=null;for(const x of KWK()){if(x.d<=dt)r=x;else break;}return r;}
+function kWeekText(r){if(r.msg){const p=r.msg.split(':');return p.slice(1).join(':')||r.msg;}return [...new Set(r.ls.map(l=>l[1]).filter(Boolean))].join(' · ');}
+function nowLine(){const el=document.getElementById('nowline');if(!el)return;const td=kiso(new Date()),r=kRowFor(td);
+ const ex=KA.exams.find(e=>td<=e[0]);const dd=ex?Math.round((new Date(ex[0]+'T00:00:00')-new Date(td+'T00:00:00'))/864e5):null;
+ if(!r&&!ex){el.hidden=true;return;}
+ el.innerHTML='<b>This week:</b> '+kesc(r?kWeekText(r):'No lessons')+' <span>Lessons ›</span>'+(ex?' <em>· '+(dd===0?ex[1]+' is today: good luck!':dd+' days to '+ex[1])+'</em>':'');}
+function kWeekCard(r,label){if(!r)return '';let body;
+ if(r.msg){const p=r.msg.split(':'),k=p[0],t=p.slice(1).join(':');body='<p class="wkmsg">'+({hol:'🏖️ ',mock:'📝 ',exam:'🎓 '}[k]||'')+kesc(t||r.msg)+'</p>';}
+ else body='<ul class="wk">'+r.ls.map((l,i)=>l[1]?'<li><span class="ln">'+kesc(l[0])+'</span><b>'+kesc(l[1])+'</b><span class="lk">'+KA.links(l[1],r,i)+'</span></li>':'').join('')+'</ul>'+(r.hw?'<div class="wkhw"><span class="ln">Homework</span>'+r.hw+'</div>':'');
+ return '<section class="box wkc"><h2>'+label+' <i>Week beginning '+kfmt(r.d)+(r.wk?' · '+kesc(r.wk):'')+'</i></h2>'+(r.off?'<p class="wkoff">'+kesc(r.off)+'</p>':'')+body+'</section>';}
+function kNowView(){const W=KWK(),t=kiso(new Date()),r=kRowFor(t),i=r?W.indexOf(r):-1;
+ const hasL=x=>!x.msg&&x.ls.some(l=>l[1]);
+ const prev=i>0?W.slice(0,i).reverse().find(hasL):null,next=(!r||!hasL(r))?W.slice(i+1).find(hasL):null;
+ KM().innerHTML='<button class="back" id="kback">← Home</button><h1>Lessons</h1><p class="lead">What we are doing this week, what you missed and what is coming next. Each lesson links to its slides and topic.</p><div class="now">'+(r?kWeekCard(r,'This week'):'')+(next?kWeekCard(next,'Next lessons'):'')+(prev?kWeekCard(prev,'Last week'):'')+
+ '<section class="box wkc"><h2>Missed a lesson? <i>Pick the date you were away</i></h2><input type="date" id="missd" min="'+(W[0]||{}).d+'" max="'+(W[W.length-1]||{}).d+'"><div id="missout"></div></section></div>';}
+/* progress ticks */
+let KRAG=KLS.get('rag',{});
+const ragW=id=>'<span class="rag" data-rid="'+kesc(id)+'" data-kit>'+[['r','Not yet'],['a','Nearly'],['g','Got it']].map(([c,l])=>'<button class="rg'+c+(KRAG[id]===c?' on':'')+'" data-rc="'+c+'" title="'+l+'">'+l+'</button>').join('')+'</span>';
+const ragSum=()=>{const all=KA.allCodes();const n=k=>all.filter(i=>KRAG[i]===k).length;return '<span class="rgg on">'+n('g')+' got it</span> <span class="rga on">'+n('a')+' nearly</span> <span class="rgr on">'+n('r')+' not yet</span> <span class="rgn">'+(all.length-n('g')-n('a')-n('r'))+' not rated</span>';};
+/* questions, search, saved answers */
+function kRandom(m,a){const pool=KA.qs().filter(q=>(!m||String(q.m)===m)&&(!a||q.a===a));return pool.length?pool[Math.floor(Math.random()*pool.length)]:null;}
+const kMarks=()=>[...new Set(KA.qs().map(q=>q.m))].sort((a,b)=>a-b);
+const rndBox=()=>'<section class="box"><h2>🎲 Random exam question <i>Practise little and often</i></h2><div class="rnd"><select id="rM"><option value="">Any marks</option>'+kMarks().map(m=>'<option>'+m+'</option>').join('')+'</select><select id="rA"><option value="">Any topic</option>'+KA.areas.map(([v,l])=>'<option value="'+v+'">'+kesc(l)+'</option>').join('')+'</select><button class="btn o" id="rGo">Give me a question</button></div><p class="empty" id="rMsg" hidden>No questions match. Try another choice.</p></section>';
+let KSI=null;const kIndex=()=>KSI||(KSI=KA.index().concat(KA.KW.map(([tp,t,d,l])=>({h:'#keywords',t:t,s:'Key word',x:t+' '+d}))));
+function doSearch(v){const out=document.getElementById('sres');if(!out)return;const w=v.toLowerCase().split(/\s+/).filter(x=>x.length>1);if(!w.length){out.innerHTML='';return;}
+ const r=kIndex().map(i=>{const x=(i.x||'').toLowerCase()+' '+i.t.toLowerCase(),t=i.t.toLowerCase();if(!w.every(z=>x.includes(z)))return null;return [i,w.filter(z=>t.includes(z)).length+(i.s==='Topic'?1:0)];}).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ out.innerHTML=r.length?r.map(([i])=>'<a class="res" href="'+i.h+'"><b>'+kesc(i.t)+'</b><small>'+kesc(i.s)+'</small></a>').join(''):'<p class="empty">Nothing found. Try another word.</p>';}
+function savedList(){const a=KLS.get('ans',{}),ks=Object.keys(a).filter(k=>a[k].t&&a[k].t.trim());if(!ks.length)return '';ks.sort((x,y)=>a[y].at-a[x].at);
+ return '<section class="box"><h2>My saved answers <i>On this device only</i></h2>'+ks.map(k=>'<a class="res" href="'+kesc(a[k].h)+'"><b>'+kesc(a[k].ti)+'</b><small>'+a[k].m+' marks · saved '+new Date(a[k].at).toLocaleDateString()+'</small></a>').join('')+'</section>';}
+/* revision page, key words, diagrams */
+function kRevView(){const qs=KA.qs(),by={};qs.forEach(q=>{(by[q.a]=by[q.a]||[]).push(q);});
+ KM().innerHTML='<button class="back" id="kback">← Home</button><h1>Revision and practice questions</h1><p class="lead">Everything for revision in one place: key words, diagrams and every exam question on this site, sorted by topic. Each question is timed, with a model answer to check yourself against.</p>'+rndBox()+
+ '<div class="bankrow">'+(KA.KW.length?'<a class="bank" href="#keywords"><b>🔤 Key word bank</b><small>'+KA.KW.length+' definitions · Test me mode</small></a>':'')+(KA.DG.length?'<a class="bank" href="#diagrams"><b>📈 Diagram bank</b><small>'+KA.DG.length+' diagrams · where to find each</small></a>':'')+'<a class="bank" href="'+KA.specHref+'"><b>✅ Check my progress</b><small>Not yet · Nearly · Got it, on the specification</small></a></div>'+
+ '<section class="box"><h2>Practice questions <i>'+qs.length+' questions</i></h2>'+KA.areas.filter(([v])=>by[v]).map(([v,l])=>'<h3 class="qg">'+kesc(l)+'</h3>'+by[v].map(q=>'<a class="res" href="'+q.h+'"><b>'+kesc(q.t)+'</b><small>'+q.m+' marks'+(q.src?' · '+kesc(q.src):'')+'</small></a>').join('')).join('')+'</section>'+savedList();}
+function kwView(){const groups=[];KA.KW.forEach(([tp,t,d,l])=>{let g=groups.find(x=>x[0]===tp);if(!g)groups.push(g=[tp,l,[]]);g[2].push([t,d]);});
+ KM().innerHTML='<button class="back" id="kback">← Back</button><h1>Key word bank</h1><p class="lead">'+KA.KW.length+' definitions from your lessons. Learn them word for word for the definition questions. Turn on <b>Test me</b> to hide the definitions, then tap a word to check.</p>'+
+ '<div class="kwbar"><input id="kwq" type="search" placeholder="Find a word…" autocomplete="off"><label class="kwt"><input type="checkbox" id="kwtest"> Test me</label></div>'+
+ '<div id="kwl">'+groups.map(([tp,l,items])=>'<section class="box kwg"><h2>'+kesc(tp)+(l?' <a class="kwpg" href="'+l+'">open topic</a>':'')+'</h2><dl>'+items.map(([t,d])=>'<div class="kwi" data-s="'+kesc((t+' '+d).toLowerCase())+'"><dt>'+kesc(t)+'</dt><dd>'+kesc(d)+'</dd></div>').join('')+'</dl></section>').join('')+'</div>';}
+function dgView(){KM().innerHTML='<button class="back" id="kback">← Back</button><h1>Diagram bank</h1><p class="lead">The diagrams you need, from your lessons. Label both axes, every curve and the equilibrium, and show the change with an arrow. Tap “See it in the lesson” to open the slide.</p>'+
+ KA.DG.map(([t,img,ax,use,l,sp])=>'<section class="box dgc"><h2>'+kesc(t)+(sp?' <i>'+kesc(sp)+'</i>':'')+'</h2>'+(img?'<img src="'+img+'" alt="'+kesc(t)+'" loading="lazy">':'')+'<p class="dgm"><b>Axes:</b> '+kesc(ax)+'<br><b>Use it for:</b> '+kesc(use)+'</p>'+(l?'<a class="btn o sm" href="'+l+'">See it in the lesson →</a>':'')+'</section>').join('');}
+/* routes owned by the kit: returns true when handled */
+function KR(h){const v={now:[kNowView,'Lessons'],revision:[kRevView,'Revision'],keywords:[kwView,'Key word bank'],diagrams:[dgView,'Diagram bank']}[h];if(!v)return false;
+ if(KA.onKit)KA.onKit(v[1]);v[0]();document.title=v[1]+' · '+KA.name;scrollTo(0,0);return true;}
+/* decorate pages the site draws: home, specification, practice, viewer */
+function kDecorate(){const m=KM();if(!m||m.querySelector('[data-kd]'))return;const mk=document.createElement('i');mk.dataset.kd=1;mk.hidden=true;m.appendChild(mk);
+ if(KA.isHome()){const h1=m.querySelector('h1'),ld=m.querySelector('.lead');if(h1)h1.textContent='Welcome';if(ld)ld.textContent='Everything for the course in one place. Search, or choose a section.';
+  const tl=m.querySelector('.tiles');if(tl){const d=document.createElement('div');d.className='srch';d.innerHTML='<input id="srch" type="search" placeholder="🔍 Search: '+KA.searchEg+'" autocomplete="off"><div id="sres"></div>';tl.before(d);
+   const a=document.createElement('a');a.className='tile';a.href='#revision';a.setAttribute(KA.tileAttr,'revision');a.innerHTML='<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 12 C20 6 10 6 4 8 V46 C10 44 20 44 28 50 C36 44 46 44 52 46 V8 C46 6 36 6 28 12z" fill="#0f4c5c"/><path d="M28 12 V50" stroke="#fff" stroke-width="2"/><path d="M10 18h12M10 25h12M34 18h12M34 25h12" stroke="#9fd3cc" stroke-width="2.5" stroke-linecap="round"/></svg><b>Revision and practice questions</b><span>Key words, diagrams, every question</span>';
+   const ref=KA.revisionBefore?tl.querySelector(KA.revisionBefore):null;ref?ref.before(a):tl.appendChild(a);}
+  const ft=m.querySelector(KA.homeFoot||'.nothing');if(ft)ft.remove();if(KA.homeFix)KA.homeFix(m);}
+ if(KA.isSpec()){const marks=KA.specMarks(m);marks.forEach(([el,code])=>{if(el.querySelector('.rag'))return;el.insertAdjacentHTML('beforeend',ragW(code));});
+  const h1=m.querySelector('.lead')||m.querySelector('h1');if(h1&&marks.length)h1.insertAdjacentHTML('afterend','<section class="box" data-kit><h2>My progress <i>Tap Not yet, Nearly or Got it for each spec point</i></h2><p class="ragsum" id="ragsum">'+ragSum()+'</p></section>');}
+ const k=KA.qKey&&KA.qKey(),ta=document.getElementById('ta');
+ if(k){const a=KLS.get('ans',{});if(a[k]&&a[k].t){KA.typeOn(a[k].t);const t2=document.getElementById('ta');if(t2){const n=document.createElement('p');n.className='savednote';n.textContent='Your typed answer from '+new Date(a[k].at).toLocaleDateString()+' has been loaded. It is saved on this device only.';t2.before(n);}}}
+ const vb=m.querySelector(KA.viewerBar||'.vbar');if(vb&&!m.querySelector('#vprint'))vb.insertAdjacentHTML('afterend','<p class="vpr"><button class="btn ghost sm" id="vprint">🖨️ Print these pages</button></p>');}
+document.addEventListener('input',e=>{if(e.target.id==='srch')doSearch(e.target.value);
+ if(e.target.id==='ta'&&e.isTrusted){const k=KA.qKey&&KA.qKey();if(k){const a=KLS.get('ans',{}),i=KA.qInfo(k);a[k]={t:e.target.value,at:Date.now(),ti:i.t,m:i.m,h:'#'+location.hash.slice(1)};KLS.set('ans',a);}}
+ if(e.target.id==='kwq'){const q=e.target.value.toLowerCase().trim();document.querySelectorAll('.kwg').forEach(g=>{let any=false;g.querySelectorAll('.kwi').forEach(i=>{const ok=!q||i.dataset.s.includes(q);i.hidden=!ok;any=any||ok;});g.hidden=!any;});}});
+document.addEventListener('change',e=>{if(e.target.id==='missd'){const r=kRowFor(e.target.value);document.getElementById('missout').innerHTML=r?kWeekCard(r,'That week'):'<p class="empty">Choose a date in the school year.</p>';}
+ if(e.target.id==='kwtest'){document.getElementById('kwl').classList.toggle('test',e.target.checked);document.querySelectorAll('.kwi.show').forEach(x=>x.classList.remove('show'));}});
+document.addEventListener('click',e=>{const t=e.target;
+ const b=t.closest('[data-rc]');if(b){e.preventDefault();e.stopPropagation();const w=b.closest('.rag'),id=w.dataset.rid;KRAG[id]=KRAG[id]===b.dataset.rc?undefined:b.dataset.rc;if(!KRAG[id])delete KRAG[id];KLS.set('rag',KRAG);w.querySelectorAll('button').forEach(x=>x.classList.toggle('on',KRAG[id]===x.dataset.rc));const c=document.getElementById('ragsum');if(c)c.innerHTML=ragSum();return;}
+ if(t.id==='rGo'){const q=kRandom(document.getElementById('rM').value,document.getElementById('rA').value);if(q)location.hash=q.h.slice(1);else document.getElementById('rMsg').hidden=false;}
+ if(t.id==='kback'){location.hash=/keywords|diagrams/.test(location.hash)?'revision':'home';}
+ const kw=t.closest('.kwi');if(kw&&document.getElementById('kwl'))kw.classList.toggle('show');
+ if(t.closest('#dark')){const on=!document.documentElement.classList.contains('dark');document.documentElement.classList.toggle('dark',on);KLS.set('dark',on?1:0);}
+ if(t.id==='vprint')window.print();},true);
+if(KLS.get('dark',0))document.documentElement.classList.add('dark');
+new MutationObserver(()=>{try{kDecorate()}catch(err){console.error(err)}}).observe(KM(),{childList:true});
+window.addEventListener('hashchange',()=>{try{nowLine()}catch(e){}});try{nowLine()}catch(e){}
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* ---------- end of shared hub kit ---------- */
+
 window.addEventListener('hashchange',route);
 startData();
 if(location.hash!=='#home'){try{history.replaceState(null,'','#home');}catch(e){location.hash='home';}}
